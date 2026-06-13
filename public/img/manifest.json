@@ -1,0 +1,233 @@
+[
+  {
+    "file": "atelier-tempereermachine.webp",
+    "w": 1920,
+    "h": 1080,
+    "beschrijving": "Chocolatier giet warme chocolade uit de blauwe Selmi tempereermachine over een bonbonmal in het atelier; sterk ambacht/proces-beeld",
+    "gebruik": "hero/sectie"
+  },
+  {
+    "file": "bonbons-in-chocolade-lijst.webp",
+    "w": 1920,
+    "h": 1920,
+    "beschrijving": "Assortiment handgemaakte bonbons (wit/melk/puur, kleurig gedecoreerd) gepresenteerd in een sierlijke gegoten chocolade-lijst",
+    "gebruik": "hero/galerij"
+  },
+  {
+    "file": "bonbons-marmer-rij-macro.webp",
+    "w": 1632,
+    "h": 1224,
+    "beschrijving": "Macro van rijen glanzende ronde bonbons met oranje/rood gemarmerde toplaag",
+    "gebruik": "hero/galerij"
+  },
+  {
+    "file": "callebaut-callets-bakken.webp",
+    "w": 1443,
+    "h": 812,
+    "beschrijving": "Witte schalen met pure, witte en melk Callebaut chocolade-callets met metalen scheppen tegen donker hout; warm en luxe",
+    "gebruik": "hero/sectie"
+  },
+  {
+    "file": "melted-chocolade-macro.webp",
+    "w": 1920,
+    "h": 1200,
+    "beschrijving": "Macro van glanzende, golvende gesmolten melkchocolade die uitvloeit; rijk en luxe",
+    "gebruik": "hero/achtergrond"
+  },
+  {
+    "file": "strikken-kleurig-banner.webp",
+    "w": 1920,
+    "h": 369,
+    "beschrijving": "Brede banner van talloze kleurrijke handgemaakte cadeaustrikken (Ministerie van Strikjes)",
+    "gebruik": "hero/sectie"
+  },
+  {
+    "file": "winkel-gevel-avond.webp",
+    "w": 1920,
+    "h": 1920,
+    "beschrijving": "Winkelpui 's avonds verlicht: donkere gevel met goudkleurige naam 'Zeeuws Ministerie van Chocolade & Culinaire Zaken', rood wapenschild en vissen-muurschildering onder de etalage",
+    "gebruik": "hero/sectie"
+  },
+  {
+    "file": "bonbon-framboos-dragon-vodka.webp",
+    "w": 1920,
+    "h": 1440,
+    "beschrijving": "Close-up van de bonbon Framboos/Dragon/Vodka met rode decoratie",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "bonbon-gekarameliseerd-ontbijtspek.webp",
+    "w": 1920,
+    "h": 2560,
+    "beschrijving": "Bonbon met gecarameliseerd Zeeuws ontbijtspek, eigenzinnige Zeeuwse smaak",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "bonbon-jack-daniels.webp",
+    "w": 1920,
+    "h": 1440,
+    "beschrijving": "Close-up van de Jack Daniels bonbon (limited edition)",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "bonbon-tonkaboon.webp",
+    "w": 1920,
+    "h": 2560,
+    "beschrijving": "Close-up van de Tonkaboon-bonbon uit eigen atelier",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "bonbons-assortiment-doos.webp",
+    "w": 1920,
+    "h": 1440,
+    "beschrijving": "Doos vol verschillende afgewerkte bonbons in wisselende kleuren en decoraties",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "bonbons-mould-werk.webp",
+    "w": 1920,
+    "h": 2560,
+    "beschrijving": "Bonbons in bewerking op de werkbank in het atelier",
+    "gebruik": "sectie/galerij"
+  },
+  {
+    "file": "bonbons-vierkant-rij.webp",
+    "w": 1920,
+    "h": 1440,
+    "beschrijving": "Strakke rijen vierkante bonbons met fijne decoraties, bovenaanzicht",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "cadeau-bonbon-giftbox.webp",
+    "w": 1920,
+    "h": 1277,
+    "beschrijving": "Geschenkdoos met bonbons, klaar als cadeau",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "cadeaupakket-cava-glazen.webp",
+    "w": 1920,
+    "h": 2560,
+    "beschrijving": "Cadeaupakket met cava/wijn, glazen en geprinte chocoladerepen, verpakt in cellofaan met rode strik",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "callebaut-cacao-macro.webp",
+    "w": 1920,
+    "h": 346,
+    "beschrijving": "Brede macro van cacaobonen; verwijst naar grondstof en huisleverancier Callebaut",
+    "gebruik": "sectie/achtergrond"
+  },
+  {
+    "file": "culinair-bouillabaisse.webp",
+    "w": 1920,
+    "h": 1272,
+    "beschrijving": "Verfijnd visgerecht (bouillabaisse) met mosselen, garnalen en kreeftenschaar; culinaire sfeer",
+    "gebruik": "sectie/galerij"
+  },
+  {
+    "file": "delicatessen-saffraan.webp",
+    "w": 580,
+    "h": 596,
+    "beschrijving": "Saffraan, fijn delicatesse-ingredient",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "delicatessen-truffel.webp",
+    "w": 1920,
+    "h": 1268,
+    "beschrijving": "Hele zwarte (culinaire) truffel op witte achtergrond, delicatesse",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "delicatessen-vanille.webp",
+    "w": 1057,
+    "h": 2174,
+    "beschrijving": "Dikke vanillestokken, delicatesse-ingredient",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "koei-melk-banner.webp",
+    "w": 1920,
+    "h": 864,
+    "beschrijving": "Brede banner met koeien in de wei (zuivel/melkchocolade-associatie, streek)",
+    "gebruik": "sectie/achtergrond"
+  },
+  {
+    "file": "lange-noordstraat-panorama.webp",
+    "w": 1000,
+    "h": 293,
+    "beschrijving": "Panorama van de Lange Noordstraat in Middelburg met de winkel links op de hoek; kinderkopjes, historische panden, fietsers",
+    "gebruik": "sectie/contact"
+  },
+  {
+    "file": "lolly-middelburg-zeeland.webp",
+    "w": 1920,
+    "h": 1440,
+    "beschrijving": "Chocolade-lolly's met print van Middelburg/Zeeland-motief",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "lolly-stadhuis-middelburg.webp",
+    "w": 1920,
+    "h": 2560,
+    "beschrijving": "Witte chocolade-lolly's met eetbare print van het stadhuis van Middelburg; toont print- en maatwerk",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "lolly-zeeuwse-knop.webp",
+    "w": 1920,
+    "h": 2560,
+    "beschrijving": "Chocolade-lolly's met print van de Zeeuwse knop",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "maatwerk-bedankt-gallets.webp",
+    "w": 1920,
+    "h": 1440,
+    "beschrijving": "Maatwerk chocolade met bedank-/gelegenheidsprint",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "maatwerk-bruiloft.webp",
+    "w": 1920,
+    "h": 1440,
+    "beschrijving": "Maatwerk chocolade voor een bruiloft",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "maatwerk-print-bonbons.webp",
+    "w": 1920,
+    "h": 1276,
+    "beschrijving": "Maatwerk: bonbons met eetbare prints voor een persoonlijke of zakelijke gelegenheid",
+    "gebruik": "sectie/galerij"
+  },
+  {
+    "file": "pure-chocolade-banner.webp",
+    "w": 1920,
+    "h": 375,
+    "beschrijving": "Brede banner van pure chocolade",
+    "gebruik": "sectie/achtergrond"
+  },
+  {
+    "file": "starterskit-chocolade.webp",
+    "w": 1920,
+    "h": 1277,
+    "beschrijving": "De professionele starterskit: bonbonvorm, thermometer, spatel, spuitzakken en Callebaut chocolade",
+    "gebruik": "kaart/sectie"
+  },
+  {
+    "file": "strik-detail-2.webp",
+    "w": 640,
+    "h": 480,
+    "beschrijving": "Detail van een handgemaakte cadeaustrik van diverse linten",
+    "gebruik": "kaart/galerij"
+  },
+  {
+    "file": "strik-herfst-handgemaakt.webp",
+    "w": 640,
+    "h": 480,
+    "beschrijving": "Macro van een handgemaakte cadeaustrik in herfsttinten (bordeaux, groen, goud) op het werkblad",
+    "gebruik": "kaart/galerij"
+  }
+]

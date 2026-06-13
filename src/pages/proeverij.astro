@@ -1,0 +1,817 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Marquee from '../components/Marquee.astro';
+import {
+  site,
+  proeverijIntro,
+  proeverijArrangementen,
+  highChocolate,
+  euro,
+} from '../data/site';
+
+// De gangen van de High Tea, opgedeeld in drie "schalen" voor de stappen-presentatie.
+const gangen = [
+  {
+    nr: 'I',
+    titel: 'De onderste schaal',
+    accent: 'Hartig naar zoet',
+    items: ['Bonbons uit eigen atelier', 'Macarons', 'Gallets', 'Studentenhaverflikken'],
+  },
+  {
+    nr: 'II',
+    titel: 'De middelste schaal',
+    accent: 'Vol en romig',
+    items: ['Chocolade mousse', 'Mini soesjes', 'Millionaire shortbread', 'Rocky road'],
+  },
+  {
+    nr: 'III',
+    titel: 'De bovenste schaal',
+    accent: 'Het pronkstuk',
+    items: ['Brownie', 'Desserttaart', 'Breekchocolade om te delen'],
+  },
+];
+
+// Sfeer/voor wie: korte, eerlijke punten zonder verzonnen feiten.
+const voorWie = [
+  {
+    titel: 'Vriendinnenmiddag',
+    tekst: 'Een uitgebreide proeverij om samen rustig van te genieten, thuis aan tafel of op de bank.',
+  },
+  {
+    titel: 'Verjaardag of jubileum',
+    tekst: 'Iets bijzonders voor een feestje, zonder dat je zelf de hele dag in de keuken staat.',
+  },
+  {
+    titel: 'Met collega\'s',
+    tekst: 'Een verrassende traktatie voor het team. We stellen de hoeveelheid af op jullie groep.',
+  },
+];
+
+// Prijsanker uit de data, consistent met de rest van de site.
+const highTeaArr = proeverijArrangementen[0];
+const workshopArr = proeverijArrangementen[1];
+
+const marqueeItems = [
+  'Alleen op reservering',
+  'Vanaf zes personen',
+  'Eigen atelier',
+  'Bonbons, brownie & macarons',
+  'Afhalen in Middelburg',
+  'Met de hand gemaakt',
+];
+
+// Data voor de interactieve planner (client-side, demo).
+const plannerArrangementen = proeverijArrangementen.map((a) => ({
+  naam: a.naam,
+  prijs: a.prijs,
+  perPersoon: Boolean(a.perPersoon),
+  voor: a.voor,
+}));
+const plannerData = JSON.stringify(plannerArrangementen);
+---
+
+<Base
+  title="Chocolade High Tea & proeverij"
+  description="Departement V: de Chocolade High Tea van het Ministerie. Een feestelijke proeverij vol eigen lekkers, op reservering vanaf zes personen, af te halen in Middelburg. Reken je groep door en reserveer."
+>
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden px-5 pb-16 pt-32 sm:px-8 sm:pt-40" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+      <div>
+        <p class="eyebrow text-brand" data-reveal>Departement V &middot; Proeverij</p>
+        <h1 class="display-lg mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 70ms">
+          De Chocolade High Tea
+        </h1>
+        <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted" data-reveal style="--reveal-delay: 140ms">
+          {proeverijIntro}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal style="--reveal-delay: 210ms">
+          <a href="#reserveren" class="btn-primary btn-press text-lg">
+            Reken je groep door
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2v11M3.5 9 8 13.5 12.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#gangen" class="btn-ghost btn-press text-lg">Wat je krijgt</a>
+        </div>
+
+        <dl class="mt-10 grid max-w-md grid-cols-3 gap-4" data-reveal style="--reveal-delay: 270ms">
+          <div>
+            <dt class="font-display text-3xl font-semibold text-brand sm:text-4xl">{euro(highChocolate.prijs)}</dt>
+            <dd class="mt-1 text-xs leading-snug text-muted">per persoon, afhalen</dd>
+          </div>
+          <div>
+            <dt class="font-display text-3xl font-semibold text-brand sm:text-4xl">6+</dt>
+            <dd class="mt-1 text-xs leading-snug text-muted">personen per reservering</dd>
+          </div>
+          <div>
+            <dt class="font-display text-3xl font-semibold text-brand sm:text-4xl">{highChocolate.bevat.length}</dt>
+            <dd class="mt-1 text-xs leading-snug text-muted">soorten lekkers</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="relative" data-reveal="scale" style="--reveal-delay: 180ms">
+        <div class="absolute -inset-3 rounded-[1.6rem] border border-brand/25" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-[1.3rem] ring-1 ring-brand/30">
+          <img
+            src="/img/bonbons-in-chocolade-lijst.webp"
+            alt="Een ruime selectie handgemaakte bonbons en lekkers in een gegoten chocolade-lijst"
+            class="w-full object-cover"
+            style="aspect-ratio: 5/4"
+            width="960"
+            height="768"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <span class="sticker floaty absolute -left-3 top-6 bg-bg text-brand" style="--sticker-rot: -7deg">Alleen op reservering</span>
+        <span class="sticker floaty floaty--alt absolute -right-2 bottom-8 bg-bg text-brand" style="--sticker-rot: 6deg">Vanaf 6 personen</span>
+      </div>
+    </div>
+  </section>
+
+  <Marquee items={marqueeItems} class="bg-accent text-ink" dur="40s" />
+
+  <!-- ============ WAT JE KRIJGT / GANGEN ============ -->
+  <section id="gangen" class="relative px-5 py-20 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="Wat je krijgt"
+        titel="Drie schalen vol eigen werk"
+        tekst="De High Tea komt als een feestelijke etagère, klaargemaakt om mee naar huis te nemen en samen van te genieten. Alles is in eigen atelier gemaakt."
+      />
+
+      <div class="mt-12 grid gap-5 lg:grid-cols-3">
+        {
+          gangen.map((g, i) => (
+            <article
+              class="gilt card-pop flex flex-col rounded-3xl p-7 sm:p-8"
+              data-reveal
+              style={`--reveal-delay: ${i * 90}ms; --pop-rot: ${i % 2 === 0 ? '-0.5deg' : '0.5deg'}`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="grid h-12 w-12 place-items-center rounded-full border border-brand/40 font-display text-xl font-semibold text-brand">
+                  {g.nr}
+                </span>
+                <span class="eyebrow text-[0.6rem] text-brand/80">{g.accent}</span>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-semibold leading-tight text-ink">{g.titel}</h3>
+              <ul class="mt-5 space-y-3">
+                {g.items.map((item) => (
+                  <li class="flex items-start gap-3 text-muted">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" class="mt-0.5 shrink-0 text-brand" aria-hidden="true">
+                      <path d="M4 10.5 8 14.5 16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-8 max-w-2xl text-sm leading-relaxed text-muted/80" data-reveal>
+        De samenstelling kan per keer iets wisselen, afhankelijk van wat er die dag vers gemaakt is.
+        Geef bij het reserveren gerust je voorkeuren of dieetwensen door, dan kijken we wat past.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ INTERACTIEVE PLANNER / RESERVEREN ============ -->
+  <section id="reserveren" class="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-28" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="Reken je groep door"
+        titel="Stel je reservering samen"
+        tekst="Kies een arrangement en het aantal personen. We rekenen het bedrag direct voor je uit en zetten je aanvraag klaar als e-mail. Bevestigen doen we daarna persoonlijk, ouderwets via de telefoon of mail."
+      />
+
+      <div class="mt-12 grid items-start gap-6 lg:grid-cols-[1.15fr_1fr]">
+        <!-- Bedieningspaneel -->
+        <div class="gilt rounded-3xl p-6 sm:p-8">
+          <!-- Arrangementkeuze -->
+          <fieldset>
+            <legend class="eyebrow text-brand">Kies je arrangement</legend>
+            <div id="arr-keuze" class="mt-4 grid gap-3" role="radiogroup" aria-label="Kies een arrangement">
+              {
+                plannerArrangementen.map((a, i) => (
+                  <button
+                    type="button"
+                    class="arr-optie btn-press"
+                    data-index={i}
+                    role="radio"
+                    aria-checked={i === 0 ? 'true' : 'false'}
+                  >
+                    <span class="arr-radio" aria-hidden="true" />
+                    <span class="flex-1 text-left">
+                      <span class="block font-display text-lg font-semibold leading-tight text-ink">{a.naam}</span>
+                      <span class="mt-0.5 block text-sm text-muted">{a.voor}</span>
+                    </span>
+                    <span class="shrink-0 text-right">
+                      <span class="block font-display text-lg font-semibold text-brand">{euro(a.prijs)}</span>
+                      <span class="block text-xs text-muted">{a.perPersoon ? 'p.p.' : 'per set'}</span>
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <!-- Aantal personen -->
+          <div class="mt-7">
+            <div class="flex items-center justify-between">
+              <label for="aantal" class="eyebrow text-brand">Aantal personen</label>
+              <span id="min-noot" class="text-xs text-muted">minimaal 6</span>
+            </div>
+            <div class="mt-3 flex items-center gap-3">
+              <button
+                type="button"
+                id="min-btn"
+                class="stepper-btn btn-press"
+                aria-label="Eén persoon minder"
+              >
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
+              <input
+                id="aantal"
+                type="number"
+                inputmode="numeric"
+                min="6"
+                max="60"
+                step="1"
+                value="6"
+                class="aantal-input"
+                aria-describedby="min-noot"
+              />
+              <button
+                type="button"
+                id="plus-btn"
+                class="stepper-btn btn-press"
+                aria-label="Eén persoon meer"
+              >
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+            <p id="aantal-warn" class="mt-3 hidden items-start gap-2 text-sm text-brand-soft" aria-live="polite">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" class="mt-0.5 shrink-0" aria-hidden="true">
+                <path d="M10 6.5v4.5M10 13.8v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+              <span id="aantal-warn-tekst"></span>
+            </p>
+          </div>
+
+          <!-- Wensen -->
+          <div class="mt-7">
+            <label for="wensen" class="eyebrow text-brand">Voorkeuren of dieetwensen (optioneel)</label>
+            <textarea
+              id="wensen"
+              rows="2"
+              maxlength="300"
+              class="wensen-input mt-3"
+              placeholder="Bijvoorbeeld: graag wat extra fruitige bonbons, of een keer notenvrij."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Overzicht / bon -->
+        <div class="gilt sticky top-24 rounded-3xl p-6 sm:p-8" aria-live="polite">
+          <div class="flex items-center justify-between">
+            <span class="sticker" style="--sticker-rot: -3deg">Jouw reservering</span>
+            <span class="grid h-12 w-12 place-items-center rounded-full bg-accent ring-1 ring-brand/40">
+              <img src="/brand/mark.png" alt="" class="h-7 w-7 object-contain" width="44" height="44" />
+            </span>
+          </div>
+
+          <dl class="mt-7 space-y-3.5 text-sm">
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-muted">Arrangement</dt>
+              <dd id="sum-naam" class="text-right font-semibold text-ink">{highTeaArr.naam}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-muted">Prijs</dt>
+              <dd id="sum-prijs" class="text-right text-ink">{euro(highTeaArr.prijs)} p.p.</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-muted">Aantal personen</dt>
+              <dd id="sum-aantal" class="text-right text-ink">6</dd>
+            </div>
+          </dl>
+
+          <hr class="rule-gold my-6" />
+
+          <div class="flex items-end justify-between gap-4">
+            <span class="font-display text-lg font-semibold text-ink">Geschat totaal</span>
+            <span id="sum-totaal" class="font-display text-3xl font-semibold leading-none text-brand sm:text-4xl">{euro(highTeaArr.prijs * 6)}</span>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-muted/80">
+            Een schatting op basis van je keuze. De definitieve prijs stemmen we af bij het bevestigen.
+          </p>
+
+          <a id="reserveer-link" href="#" class="btn-primary btn-press mt-6 w-full justify-center text-base">
+            Zet aanvraag klaar als e-mail
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href={site.telefoonHref} class="btn-ghost btn-press mt-3 w-full justify-center text-base">
+            Of bel {site.telefoon}
+          </a>
+          <p class="mt-4 text-center text-xs text-muted/70">
+            Dit is een demo. De knop opent je eigen mailprogramma met de aanvraag al ingevuld.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOOR WIE / SFEER ============ -->
+  <section class="relative px-5 py-20 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="mx-auto max-w-6xl">
+      <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+        <div class="relative order-2 lg:order-1" data-reveal="left">
+          <div class="absolute -inset-3 rounded-[1.6rem] border border-brand/20" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[1.3rem] ring-1 ring-brand/25">
+            <img
+              src="/img/bonbons-assortiment-doos.webp"
+              alt="Een doos vol verschillende afgewerkte bonbons, klaar voor de proeverij"
+              class="w-full object-cover"
+              style="aspect-ratio: 4/3"
+              width="900"
+              height="675"
+              loading="lazy"
+            />
+          </div>
+          <span class="sticker floaty absolute -right-2 -top-3 bg-bg text-brand" style="--sticker-rot: 5deg">Eigen werk</span>
+        </div>
+
+        <div class="order-1 lg:order-2">
+          <SectionHead
+            eyebrow="Voor wie"
+            titel="Een proeverij voor elk gezelschap"
+            tekst="De High Tea is bedoeld om samen te delen. Vanaf zes personen maken we een ruime selectie klaar die past bij de gelegenheid."
+          />
+          <div class="mt-8 space-y-4">
+            {
+              voorWie.map((v, i) => (
+                <div
+                  class="gilt card-pop flex items-start gap-4 rounded-2xl p-5"
+                  data-reveal
+                  style={`--reveal-delay: ${i * 70}ms; --pop-rot: ${i % 2 === 0 ? '-0.4deg' : '0.4deg'}`}
+                >
+                  <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-brand/40 font-display text-sm font-semibold text-brand">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 class="font-display text-lg font-semibold text-ink">{v.titel}</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{v.tekst}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEER PROEVEN: WORKSHOP & STARTERSKIT ============ -->
+  <section class="relative px-5 py-20 sm:px-8 sm:py-28" data-bg="#14152e">
+    <div class="mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="Liever zelf aan de slag"
+        titel="Meer manieren om te proeven"
+        tekst="Naast de High Tea kun je ook zelf bonbons leren maken, of thuis aan de slag met onze professionele starterskit."
+        centered={true}
+      />
+
+      <div class="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
+        <!-- Workshop -->
+        <article class="gilt card-pop flex flex-col overflow-hidden rounded-3xl" data-reveal style="--pop-rot: -0.5deg">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img
+              src="/img/bonbons-mould-werk.webp"
+              alt="Bonbons in bewerking op de werkbank in het atelier"
+              class="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.05]"
+              width="800"
+              height="500"
+              loading="lazy"
+            />
+            <span class="sticker absolute left-3 top-3 bg-bg/85 text-brand backdrop-blur" style="--sticker-rot: -4deg">In het atelier</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6 sm:p-7">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-ink">{workshopArr.naam}</h3>
+              <span class="shrink-0 font-display text-xl font-semibold text-brand">{euro(workshopArr.prijs)}</span>
+            </div>
+            <p class="mt-1 text-sm text-brand/80">{workshopArr.voor} &middot; per persoon</p>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-muted">{workshopArr.tekst}</p>
+            <a href="/contact" class="btn-ghost btn-press mt-6 self-start">
+              Vraag een datum aan
+            </a>
+          </div>
+        </article>
+
+        <!-- Starterskit -->
+        <article class="gilt card-pop flex flex-col overflow-hidden rounded-3xl" data-reveal style="--reveal-delay: 90ms; --pop-rot: 0.5deg">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img
+              src="/img/starterskit-chocolade.webp"
+              alt="De professionele starterskit met bonbonvorm, thermometer, spatel en Callebaut chocolade"
+              class="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.05]"
+              width="800"
+              height="500"
+              loading="lazy"
+            />
+            <span class="sticker absolute left-3 top-3 bg-bg/85 text-brand backdrop-blur" style="--sticker-rot: 4deg">Voor thuis</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6 sm:p-7">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-ink">De starterskit</h3>
+              <span class="shrink-0 font-display text-xl font-semibold text-brand">{euro(51)}</span>
+            </div>
+            <p class="mt-1 text-sm text-brand/80">op bestelling &middot; per set</p>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-muted">
+              Alles om thuis aan de slag te gaan: een makrolon vorm, digitale thermometer, spatel,
+              spuitzakken en 500 gram Callebaut fairtrade chocolade, met een stap-voor-stap beschrijving.
+            </p>
+            <a href="/contact" class="btn-ghost btn-press mt-6 self-start">
+              Bestel de starterskit
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRAKTISCH ============ -->
+  <section class="relative px-5 pb-4 sm:px-8" data-bg="#14152e">
+    <div class="mx-auto max-w-6xl">
+      <div class="grid gap-4 sm:grid-cols-3">
+        {
+          [
+            { t: 'Alleen op reservering', d: 'Geef het minstens een paar dagen van tevoren door, dan staat alles vers voor je klaar.' },
+            { t: 'Vanaf zes personen', d: 'De High Tea maken we klaar voor groepen van zes personen of meer.' },
+            { t: 'Afhalen in de winkel', d: `Je haalt de proeverij op aan de ${site.adres.straat} in ${site.adres.plaats}.` },
+          ].map((p, i) => (
+            <div class="gilt rounded-2xl p-5" data-reveal style={`--reveal-delay: ${i * 70}ms`}>
+              <div class="flex items-center gap-2.5">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" class="shrink-0 text-brand" aria-hidden="true">
+                  <path d="M4 10.5 8 14.5 16 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <h3 class="font-display text-base font-semibold text-ink">{p.t}</h3>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{p.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="aurora pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <span class="sticker seal-pulse" style="--sticker-rot: -2deg">Reserveer je proeverij</span>
+      <h2 class="display-md mt-6 text-balance text-ink" data-reveal>
+        Klaar voor een middag vol chocolade
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 80ms">
+        Reken je groep door en zet je aanvraag klaar, of neem gewoon even contact op. We denken graag
+        mee over de samenstelling en het moment dat het je uitkomt.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay: 140ms">
+        <a href="#reserveren" class="btn-primary btn-press text-lg">
+          Naar de planner
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2v11M3.5 9 8 13.5 12.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="/contact" class="btn-ghost btn-press text-lg">Stel een vraag</a>
+      </div>
+      <p class="mt-6 text-sm text-muted/70" data-reveal style="--reveal-delay: 200ms">
+        {site.adres.straat}, {site.adres.postcode} {site.adres.plaats} &middot; {site.telefoon}
+      </p>
+    </div>
+  </section>
+
+  <!-- Data voor de planner -->
+  <script id="planner-data" type="application/json" is:inline set:html={plannerData}></script>
+</Base>
+
+<style>
+  /* Arrangement-keuzeknoppen */
+  .arr-optie {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-brand) 24%, transparent);
+    background-color: color-mix(in oklab, var(--color-surface) 65%, transparent);
+    padding: 0.9rem 1rem;
+    transition:
+      border-color 0.25s var(--ease-quint),
+      background-color 0.25s var(--ease-quint),
+      transform 0.18s var(--ease-quint);
+  }
+  @media (pointer: fine) {
+    .arr-optie:hover {
+      border-color: color-mix(in oklab, var(--color-brand) 50%, transparent);
+      background-color: color-mix(in oklab, var(--color-brand) 8%, transparent);
+    }
+  }
+  .arr-optie[aria-checked='true'] {
+    border-color: var(--color-brand);
+    background-color: color-mix(in oklab, var(--color-brand) 12%, transparent);
+  }
+  .arr-radio {
+    display: grid;
+    place-items: center;
+    height: 1.25rem;
+    width: 1.25rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 2px solid color-mix(in oklab, var(--color-brand) 45%, transparent);
+    transition: border-color 0.25s var(--ease-quint);
+  }
+  .arr-radio::after {
+    content: '';
+    height: 0.6rem;
+    width: 0.6rem;
+    border-radius: 9999px;
+    background-color: var(--color-brand);
+    transform: scale(0);
+    transition: transform 0.2s var(--ease-spring);
+  }
+  .arr-optie[aria-checked='true'] .arr-radio {
+    border-color: var(--color-brand);
+  }
+  .arr-optie[aria-checked='true'] .arr-radio::after {
+    transform: scale(1);
+  }
+
+  /* Stepper */
+  .stepper-btn {
+    display: grid;
+    place-items: center;
+    height: 3rem;
+    width: 3rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--color-brand) 40%, transparent);
+    color: var(--color-brand);
+    background-color: color-mix(in oklab, var(--color-surface) 60%, transparent);
+    transition:
+      border-color 0.25s var(--ease-quint),
+      background-color 0.25s var(--ease-quint),
+      color 0.25s var(--ease-quint),
+      transform 0.18s var(--ease-quint);
+  }
+  @media (pointer: fine) {
+    .stepper-btn:hover {
+      border-color: var(--color-brand);
+      background-color: color-mix(in oklab, var(--color-brand) 12%, transparent);
+    }
+  }
+  .stepper-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .aantal-input {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-brand) 26%, transparent);
+    background-color: color-mix(in oklab, var(--color-surface) 50%, transparent);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 0.6rem 0.5rem;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    transition: border-color 0.25s var(--ease-quint);
+  }
+  .aantal-input::-webkit-outer-spin-button,
+  .aantal-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .aantal-input:focus-visible {
+    outline: none;
+    border-color: var(--color-brand);
+  }
+
+  .wensen-input {
+    display: block;
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-brand) 24%, transparent);
+    background-color: color-mix(in oklab, var(--color-surface) 50%, transparent);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding: 0.75rem 0.9rem;
+    resize: vertical;
+    transition: border-color 0.25s var(--ease-quint);
+  }
+  .wensen-input::placeholder {
+    color: color-mix(in oklab, var(--color-muted) 75%, transparent);
+  }
+  .wensen-input:focus-visible {
+    outline: none;
+    border-color: var(--color-brand);
+  }
+
+  #aantal-warn:not(.hidden) {
+    display: flex;
+  }
+</style>
+
+<script>
+  type Arr = { naam: string; prijs: number; perPersoon: boolean; voor: string };
+
+  const STORAGE_KEY = 'chocolade-proeverij-planner';
+  const MIN = 6;
+  const MAX = 60;
+
+  // Data inlezen
+  const dataEl = document.getElementById('planner-data');
+  let arrangementen: Arr[] = [];
+  try {
+    arrangementen = JSON.parse(dataEl?.textContent || '[]');
+  } catch {
+    arrangementen = [];
+  }
+
+  const opties = Array.from(document.querySelectorAll<HTMLButtonElement>('.arr-optie'));
+  const aantalInput = document.getElementById('aantal') as HTMLInputElement | null;
+  const minBtn = document.getElementById('min-btn') as HTMLButtonElement | null;
+  const plusBtn = document.getElementById('plus-btn') as HTMLButtonElement | null;
+  const wensenInput = document.getElementById('wensen') as HTMLTextAreaElement | null;
+  const warn = document.getElementById('aantal-warn');
+  const warnTekst = document.getElementById('aantal-warn-tekst');
+
+  const sumNaam = document.getElementById('sum-naam');
+  const sumPrijs = document.getElementById('sum-prijs');
+  const sumAantal = document.getElementById('sum-aantal');
+  const sumTotaal = document.getElementById('sum-totaal');
+  const reserveerLink = document.getElementById('reserveer-link') as HTMLAnchorElement | null;
+
+  // Alleen doorgaan als de kerncomponenten bestaan en er data is.
+  if (arrangementen.length && aantalInput && reserveerLink) {
+    let gekozen = 0;
+    let aantal = MIN;
+
+    // Bedrag netjes als euro (komma, hele bedragen met ,-).
+    const euro = (n: number): string => {
+      if (Number.isInteger(n)) return '€ ' + n + ',-';
+      return '€ ' + n.toFixed(2).replace('.', ',');
+    };
+
+    const clamp = (n: number): number => {
+      if (Number.isNaN(n)) return MIN;
+      return Math.max(MIN, Math.min(MAX, Math.round(n)));
+    };
+
+    const bewaar = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ gekozen, aantal }));
+      } catch {
+        // localStorage kan geblokkeerd zijn; planner blijft gewoon werken
+      }
+    };
+
+    const render = () => {
+      const a = arrangementen[gekozen];
+      const totaal = a.perPersoon ? a.prijs * aantal : a.prijs;
+
+      // Keuzeknoppen
+      opties.forEach((o, i) => o.setAttribute('aria-checked', String(i === gekozen)));
+
+      // Overzicht
+      if (sumNaam) sumNaam.textContent = a.naam;
+      if (sumPrijs) sumPrijs.textContent = a.perPersoon ? `${euro(a.prijs)} p.p.` : `${euro(a.prijs)} per set`;
+      if (sumAantal) sumAantal.textContent = String(aantal);
+      if (sumTotaal) sumTotaal.textContent = euro(totaal);
+
+      // Steppergrenzen
+      if (minBtn) minBtn.disabled = aantal <= MIN;
+      if (plusBtn) plusBtn.disabled = aantal >= MAX;
+
+      // Waarschuwing bij minimum/maximum
+      if (warn && warnTekst) {
+        if (aantal <= MIN) {
+          warnTekst.textContent = `De High Tea reserveer je vanaf ${MIN} personen.`;
+          warn.classList.remove('hidden');
+        } else if (aantal >= MAX) {
+          warnTekst.textContent = `Voor meer dan ${MAX} personen bellen we het even persoonlijk door.`;
+          warn.classList.remove('hidden');
+        } else {
+          warn.classList.add('hidden');
+        }
+      }
+
+      // Mailto-link opbouwen (demo: geen echte verzending)
+      const onderwerp = `Reservering ${a.naam} voor ${aantal} personen`;
+      const wensen = (wensenInput?.value || '').trim();
+      const regels = [
+        'Beste Marco en Manon,',
+        '',
+        `Ik wil graag de ${a.naam} reserveren.`,
+        '',
+        `Arrangement: ${a.naam}`,
+        `Aantal personen: ${aantal}`,
+        `Prijs: ${a.perPersoon ? `${euro(a.prijs)} per persoon` : `${euro(a.prijs)} per set`}`,
+        `Geschat totaal: ${euro(totaal)}`,
+      ];
+      if (wensen) {
+        regels.push('', `Voorkeuren of dieetwensen: ${wensen}`);
+      }
+      regels.push(
+        '',
+        'Graag hoor ik welke datum en welk tijdstip mogelijk zijn.',
+        '',
+        'Met vriendelijke groet,'
+      );
+      const body = regels.join('\n');
+      reserveerLink.href =
+        'mailto:info@ministerievanchocolade.nl' +
+        '?subject=' +
+        encodeURIComponent(onderwerp) +
+        '&body=' +
+        encodeURIComponent(body);
+
+      bewaar();
+    };
+
+    // Arrangement kiezen
+    opties.forEach((o, i) => {
+      o.addEventListener('click', () => {
+        gekozen = i;
+        render();
+      });
+    });
+
+    // Aantal aanpassen
+    minBtn?.addEventListener('click', () => {
+      aantal = clamp(aantal - 1);
+      aantalInput.value = String(aantal);
+      render();
+    });
+    plusBtn?.addEventListener('click', () => {
+      aantal = clamp(aantal + 1);
+      aantalInput.value = String(aantal);
+      render();
+    });
+    aantalInput.addEventListener('input', () => {
+      const v = parseInt(aantalInput.value, 10);
+      if (!Number.isNaN(v)) {
+        aantal = clamp(v);
+      }
+      render();
+    });
+    aantalInput.addEventListener('blur', () => {
+      aantal = clamp(parseInt(aantalInput.value, 10));
+      aantalInput.value = String(aantal);
+      render();
+    });
+
+    wensenInput?.addEventListener('input', render);
+
+    // Opgeslagen voorkeur herstellen
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as { gekozen?: number; aantal?: number };
+        if (typeof parsed.gekozen === 'number' && arrangementen[parsed.gekozen]) {
+          gekozen = parsed.gekozen;
+        }
+        if (typeof parsed.aantal === 'number') {
+          aantal = clamp(parsed.aantal);
+        }
+      }
+    } catch {
+      // val terug op standaardwaarden
+    }
+
+    aantalInput.value = String(aantal);
+    render();
+  }
+</script>

@@ -1,0 +1,660 @@
+---
+import Base from '../layouts/Base.astro';
+import Marquee from '../components/Marquee.astro';
+import SectionHead from '../components/SectionHead.astro';
+import {
+  site,
+  openingstijden,
+  openingsNoot,
+  contact,
+  hotline,
+  euro,
+} from '../data/site';
+
+// Adres samengevoegd voor de kaart en de Google Maps route
+const adresVol = `${site.adres.straat}, ${site.adres.postcode} ${site.adres.plaats}`;
+// Coordinaten Lange Noordstraat, hartje Middelburg (plausibel, voor de OSM-kaart)
+const lat = 51.4988;
+const lon = 3.6136;
+const bbox = `${lon - 0.006},${lat - 0.0028},${lon + 0.006},${lat + 0.0028}`;
+const osmSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lon}`;
+const routeHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(adresVol)}`;
+
+const marqueeItems = [
+  'Lange Noordstraat 8',
+  'Hartje Middelburg',
+  'Wo t/m za geopend',
+  'Bel de Hot Line',
+  'Met de hand gemaakt',
+  'Tot snel in het Ministerie',
+];
+
+// Onderwerpen voor het demo-contactformulier
+const onderwerpen = [
+  'Een bestelling of cadeau',
+  'Print- en maatwerk',
+  'Proeverij of workshop',
+  'Algemene vraag',
+];
+
+// Snelle contactkaarten
+const snelContact = [
+  {
+    label: 'Bel ons',
+    waarde: site.telefoon,
+    href: site.telefoonHref,
+    extern: false,
+    tekst: 'Wij pakken het graag ouderwets aan, met de telefoon.',
+    icon: 'tel',
+  },
+  {
+    label: 'Mail ons',
+    waarde: site.email,
+    href: `mailto:${site.email}`,
+    extern: false,
+    tekst: 'Liever schrijven? Stuur ons gerust een bericht.',
+    icon: 'mail',
+  },
+  {
+    label: 'Loop binnen',
+    waarde: site.adres.straat,
+    href: routeHref,
+    extern: true,
+    tekst: `${site.adres.postcode} ${site.adres.plaats}, in het historische centrum.`,
+    icon: 'pin',
+  },
+];
+---
+
+<Base
+  title="Contact & winkel"
+  description="Bezoek het Zeeuws Ministerie van Chocolade aan de Lange Noordstraat 8 in Middelburg. Openingstijden, route, telefoon en e-mail. Wandel binnen bij het leukste Ministerie van ons Zeeuwse land."
+>
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden px-5 pb-16 pt-32 sm:px-8 sm:pt-40" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+      <div>
+        <p class="eyebrow text-brand" data-reveal>Contact &amp; winkel</p>
+        <h1 class="display-lg mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 70ms">
+          Wandel binnen aan de Lange Noordstraat
+        </h1>
+        <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted" data-reveal style="--reveal-delay: 140ms">
+          Je vindt ons in het historische centrum van Middelburg. Kom langs voor verse bonbons,
+          een cadeau op maat of gewoon een kijkje in het atelier. Liever eerst bellen of mailen?
+          Dat kan natuurlijk ook.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal style="--reveal-delay: 210ms">
+          <a href="#bericht" class="btn-primary btn-press text-lg">
+            Stuur een bericht
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2v11M3.5 9 8 13.5 12.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href={site.telefoonHref} class="btn-ghost btn-press text-lg">Bel {site.telefoon}</a>
+        </div>
+
+        <!-- Vandaag-open indicator -->
+        <div class="mt-9" data-reveal style="--reveal-delay: 260ms">
+          <p id="open-status" class="inline-flex items-center gap-2.5 rounded-full border border-brand/25 bg-surface/60 px-4 py-2 text-sm text-muted">
+            <span class="relative flex h-2.5 w-2.5">
+              <span id="open-ping" class="absolute inline-flex h-full w-full rounded-full bg-brand opacity-60"></span>
+              <span id="open-dot" class="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand"></span>
+            </span>
+            <span id="open-text">Wo t/m za geopend van 09:30 tot 17:00</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Goud-ingelijst gevelbeeld met zegel -->
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-reveal="scale" style="--reveal-delay: 180ms">
+        <div class="absolute -inset-3 rounded-[1.6rem] border border-brand/25" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-[1.3rem] ring-1 ring-brand/30">
+          <div class="aspect-[4/5] overflow-hidden">
+            <img
+              src="/img/winkel-gevel-avond.webp"
+              alt="De verlichte winkelpui 's avonds met gouden naam en rood Middelburgs wapen"
+              class="h-full w-full object-cover"
+              width="960"
+              height="1200"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/55 via-transparent to-transparent" aria-hidden="true"></div>
+        </div>
+
+        <!-- Rond gouden ministerie-zegel -->
+        <div class="floaty absolute -left-3 -top-4 z-10 h-24 w-24 sm:h-28 sm:w-28" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="h-full w-full drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
+            <defs>
+              <path id="contact-seal-arc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none" />
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="#241634" stroke="var(--color-brand)" stroke-width="1.5" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--color-brand)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.8" />
+            <circle cx="60" cy="60" r="27" fill="var(--color-accent)" />
+            <path d="M60 47c-7 0-11 5-11 11 0 8 11 16 11 16s11-8 11-16c0-6-4-11-11-11Z" fill="#fff" opacity="0.95" />
+            <text class="font-hand" font-size="8.5" letter-spacing="2.4" fill="var(--color-brand)" font-weight="600">
+              <textPath href="#contact-seal-arc" startOffset="2%">ZEEUWS MINISTERIE VAN CHOCOLADE</textPath>
+            </text>
+          </svg>
+        </div>
+
+        <span class="sticker floaty floaty--alt absolute -bottom-3 right-5 z-10 bg-surface" style="--sticker-rot: 4deg">Lange Noordstraat 8</span>
+      </div>
+    </div>
+  </section>
+
+  <Marquee items={marqueeItems} dur="40s" />
+
+  <!-- ============ SNEL CONTACT ============ -->
+  <section class="relative px-5 py-20 sm:px-8 sm:py-24" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="Drie manieren om ons te bereiken"
+        titel="Hoe wil je contact opnemen?"
+        tekst="Bellen, mailen of gewoon langskomen. Wat jou het beste uitkomt."
+      />
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-3">
+        {
+          snelContact.map((c, i) => (
+            <a
+              href={c.href}
+              target={c.extern ? '_blank' : undefined}
+              rel={c.extern ? 'noopener' : undefined}
+              class="card-pop group relative flex flex-col rounded-3xl gilt p-7"
+              style={`--pop-rot: ${i % 2 === 0 ? '-0.6deg' : '0.6deg'}; --reveal-delay: ${i * 70}ms`}
+              data-reveal
+            >
+              <span class="grid h-12 w-12 place-items-center rounded-full bg-accent text-ink ring-1 ring-brand/40">
+                {c.icon === 'tel' && (
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 3.5c.4 0 1.6 0 2 .6.3.5.7 1.8.8 2.3.1.4 0 .8-.3 1.1l-1 .9c.8 1.6 2.1 2.9 3.7 3.7l.9-1c.3-.3.7-.4 1.1-.3.5.1 1.8.5 2.3.8.6.4.6 1.6.6 2 0 1.2-1 2.2-2.2 2.1C7.7 18.9 1.1 12.3 2.4 5.7 2.5 4.5 3.4 3.5 4.5 3.5Z" fill="currentColor" />
+                  </svg>
+                )}
+                {c.icon === 'mail' && (
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                    <path d="m3 5.5 7 5 7-5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+                {c.icon === 'pin' && (
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M10 18s6-5.3 6-9.5A6 6 0 1 0 4 8.5C4 12.7 10 18 10 18Z" stroke-linejoin="round" />
+                    <circle cx="10" cy="8.3" r="2.2" />
+                  </svg>
+                )}
+              </span>
+              <p class="eyebrow mt-6 text-brand/80">{c.label}</p>
+              <p class="font-display mt-2 text-2xl font-semibold leading-tight text-ink">{c.waarde}</p>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{c.tekst}</p>
+              <span class="mt-auto inline-flex items-center gap-2 pt-6 font-display font-medium text-brand">
+                {c.extern ? 'Open in kaart' : c.icon === 'tel' ? 'Bel direct' : 'Stuur een mail'}
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+                  <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <p class="mt-8 max-w-2xl text-pretty text-sm leading-relaxed text-muted/80" data-reveal>
+        {contact.servicetekst}
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ FORMULIER + WINKELINFO ============ -->
+  <section id="bericht" class="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32" data-bg="#1c1233">
+    <div class="relative mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <!-- Demo-contactformulier -->
+      <div class="gilt rounded-[1.8rem] p-6 sm:p-9" data-reveal="left">
+        <p class="eyebrow text-brand">Een bericht aan het Ministerie</p>
+        <h2 class="display-sm mt-3 text-balance text-ink">Stuur ons je vraag of wens</h2>
+        <p class="mt-4 text-pretty text-sm leading-relaxed text-muted">
+          Vertel ons waar je naar op zoek bent. We nemen zo snel mogelijk contact met je op,
+          telefonisch of per e-mail.
+        </p>
+
+        <form id="contact-form" class="mt-8 grid gap-5" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="cf-naam" class="mb-1.5 block text-sm font-medium text-ink">Je naam</label>
+              <input
+                id="cf-naam"
+                name="naam"
+                type="text"
+                autocomplete="name"
+                required
+                class="cf-field w-full rounded-xl border border-brand/25 bg-bg/50 px-4 py-3 text-ink placeholder:text-muted/50 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                placeholder="Voor- en achternaam"
+              />
+              <p class="cf-error mt-1.5 hidden text-xs text-accent" data-for="cf-naam">Vul je naam in.</p>
+            </div>
+            <div>
+              <label for="cf-email" class="mb-1.5 block text-sm font-medium text-ink">E-mailadres</label>
+              <input
+                id="cf-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                class="cf-field w-full rounded-xl border border-brand/25 bg-bg/50 px-4 py-3 text-ink placeholder:text-muted/50 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                placeholder="naam@voorbeeld.nl"
+              />
+              <p class="cf-error mt-1.5 hidden text-xs text-accent" data-for="cf-email">Vul een geldig e-mailadres in.</p>
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="cf-tel" class="mb-1.5 block text-sm font-medium text-ink">Telefoon <span class="font-normal text-muted/70">(optioneel)</span></label>
+              <input
+                id="cf-tel"
+                name="telefoon"
+                type="tel"
+                autocomplete="tel"
+                class="cf-field w-full rounded-xl border border-brand/25 bg-bg/50 px-4 py-3 text-ink placeholder:text-muted/50 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                placeholder="06 12 34 56 78"
+              />
+            </div>
+            <div>
+              <label for="cf-onderwerp" class="mb-1.5 block text-sm font-medium text-ink">Onderwerp</label>
+              <div class="relative">
+                <select
+                  id="cf-onderwerp"
+                  name="onderwerp"
+                  class="cf-field w-full appearance-none rounded-xl border border-brand/25 bg-bg/50 px-4 py-3 pr-10 text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                >
+                  {onderwerpen.map((o) => <option value={o}>{o}</option>)}
+                </select>
+                <svg class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-brand" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="cf-bericht" class="mb-1.5 block text-sm font-medium text-ink">Je bericht</label>
+            <textarea
+              id="cf-bericht"
+              name="bericht"
+              rows="5"
+              required
+              class="cf-field w-full resize-y rounded-xl border border-brand/25 bg-bg/50 px-4 py-3 text-ink placeholder:text-muted/50 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+              placeholder="Waarmee kunnen we je helpen?"
+            ></textarea>
+            <p class="cf-error mt-1.5 hidden text-xs text-accent" data-for="cf-bericht">Schrijf even kort waar het om gaat.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button type="submit" class="btn-primary btn-press">
+              Verstuur bericht
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <p class="text-xs leading-relaxed text-muted/70">
+              Dit is een demo. Je bericht wordt niet echt verstuurd.
+            </p>
+          </div>
+        </form>
+
+        <!-- Bevestiging na verzenden (client-side) -->
+        <div
+          id="contact-bevestiging"
+          class="mt-8 hidden rounded-2xl border border-brand/30 bg-bg/50 p-7 text-center"
+          role="status"
+          aria-live="polite"
+        >
+          <span class="seal-pulse mx-auto grid h-16 w-16 place-items-center rounded-full bg-accent ring-1 ring-brand/40">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true">
+              <path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <p class="font-display mt-5 text-2xl font-semibold text-brand">Bedankt, <span id="bevestiging-naam">je bericht is verzegeld</span></p>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            We hebben je bericht goed ontvangen en nemen zo snel mogelijk contact met je op.
+            Heb je haast? Bel ons gerust op <a href={site.telefoonHref} class="font-medium text-brand transition-colors hover:text-brand-soft">{site.telefoon}</a>.
+          </p>
+          <button type="button" id="contact-opnieuw" class="btn-ghost btn-press mt-7">Nog een bericht sturen</button>
+        </div>
+      </div>
+
+      <!-- Winkelinfo: openingstijden + adres -->
+      <div class="space-y-5" data-reveal="right">
+        <div class="gilt rounded-3xl p-7">
+          <p class="eyebrow text-brand/80">Openingstijden</p>
+          <ul class="mt-5 space-y-2 text-sm">
+            {
+              openingstijden.map((d) => (
+                <li class="cf-dag flex items-center justify-between gap-4 rounded-lg px-2 py-1.5" data-dag={d.dag}>
+                  <span class={d.open ? 'text-ink' : 'text-muted'}>{d.dag}</span>
+                  <span class={d.open ? 'font-medium text-brand' : 'text-muted/60'}>{d.tijden}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-4 text-xs leading-relaxed text-muted/70">{openingsNoot}</p>
+        </div>
+
+        <div class="gilt rounded-3xl p-7">
+          <p class="eyebrow text-brand/80">Bezoekadres</p>
+          <address class="mt-4 space-y-1 text-sm not-italic leading-relaxed text-muted">
+            <p class="font-display text-lg font-semibold text-ink">{site.naamVol}</p>
+            <p>{site.adres.straat}</p>
+            <p>{site.adres.postcode} {site.adres.plaats}</p>
+          </address>
+          <hr class="rule-gold my-5" />
+          <div class="flex flex-col gap-2 text-sm">
+            <a href={site.telefoonHref} class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-brand">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" class="shrink-0 text-brand" aria-hidden="true">
+                <path d="M4.5 3.5c.4 0 1.6 0 2 .6.3.5.7 1.8.8 2.3.1.4 0 .8-.3 1.1l-1 .9c.8 1.6 2.1 2.9 3.7 3.7l.9-1c.3-.3.7-.4 1.1-.3.5.1 1.8.5 2.3.8.6.4.6 1.6.6 2 0 1.2-1 2.2-2.2 2.1C7.7 18.9 1.1 12.3 2.4 5.7 2.5 4.5 3.4 3.5 4.5 3.5Z" />
+              </svg>
+              {site.telefoon}
+            </a>
+            <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-brand">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="shrink-0 text-brand" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+                <path d="m3 5.5 7 5 7-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              {site.email}
+            </a>
+          </div>
+          <div class="mt-6 flex gap-2">
+            <a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook" class="btn-press grid h-10 w-10 place-items-center rounded-full border border-brand/25 text-muted transition-colors hover:border-brand hover:text-brand">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 22v-8h2.7l.4-3H13V9c0-.9.3-1.5 1.5-1.5H16V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.2H7.5v3H10v8h3Z" /></svg>
+            </a>
+            <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram" class="btn-press grid h-10 w-10 place-items-center rounded-full border border-brand/25 text-muted transition-colors hover:border-brand hover:text-brand">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KAART + ROUTE ============ -->
+  <section class="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-28" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="eyebrow text-brand" data-reveal>Zo vind je ons</p>
+          <h2 class="display-md mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 60ms">
+            In het hart van Middelburg
+          </h2>
+        </div>
+        <a href={routeHref} target="_blank" rel="noopener" class="btn-primary btn-press" data-reveal style="--reveal-delay: 120ms">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M10 18s6-5.3 6-9.5A6 6 0 1 0 4 8.5C4 12.7 10 18 10 18Z" stroke-linejoin="round" />
+            <circle cx="10" cy="8.3" r="2.2" />
+          </svg>
+          Plan je route
+        </a>
+      </div>
+
+      <!-- Goud-ingelijste kaart (lazy iframe) -->
+      <div class="relative mt-10 overflow-hidden rounded-[1.6rem] ring-1 ring-brand/30" data-reveal="scale">
+        <div class="absolute -inset-px rounded-[1.6rem] border border-brand/25" aria-hidden="true"></div>
+        <iframe
+          title={`Kaart met de locatie van het Zeeuws Ministerie van Chocolade aan de ${adresVol}`}
+          src={osmSrc}
+          class="block h-[340px] w-full border-0 sm:h-[440px]"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- Parkeren / OV / panorama -->
+      <div class="mt-6 grid gap-5 lg:grid-cols-[1fr_1fr_1.2fr]">
+        <div class="gilt rounded-3xl p-6" data-reveal style="--reveal-delay: 60ms">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-accent text-ink ring-1 ring-brand/40">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="6" width="14" height="9" rx="1.5" />
+              <path d="M6 6V4.5h8V6M7 15v1.5M13 15v1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <h3 class="font-display mt-5 text-lg font-semibold text-ink">Parkeren</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{contact.parkeren}</p>
+        </div>
+
+        <div class="gilt rounded-3xl p-6" data-reveal style="--reveal-delay: 120ms">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-accent text-ink ring-1 ring-brand/40">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="4.5" y="3" width="11" height="11" rx="2.5" />
+              <path d="M4.5 8.5h11M7 17l1.5-3M13 17l-1.5-3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="7.3" cy="11" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="12.7" cy="11" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <h3 class="font-display mt-5 text-lg font-semibold text-ink">Openbaar vervoer</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{contact.ov}</p>
+        </div>
+
+        <div class="relative overflow-hidden rounded-3xl ring-1 ring-brand/25" data-reveal style="--reveal-delay: 180ms">
+          <img
+            src="/img/lange-noordstraat-panorama.webp"
+            alt="Panorama van de Lange Noordstraat in Middelburg met de winkel op de hoek, kinderkopjes en historische panden"
+            class="h-full min-h-[160px] w-full object-cover"
+            width="1000"
+            height="293"
+            loading="lazy"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/10 to-transparent" aria-hidden="true"></div>
+          <span class="font-hand absolute bottom-4 left-5 right-5 text-sm font-medium text-brand-soft">
+            De Lange Noordstraat, ons stukje historisch Middelburg.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHOCOLADE HOT LINE ============ -->
+  <section class="relative px-5 py-24 sm:px-8 sm:py-32" data-bg="#1c1233">
+    <div class="relative mx-auto max-w-5xl overflow-hidden rounded-[2.2rem] border border-brand/25 bg-surface px-6 py-14 sm:px-12 sm:py-16" data-reveal="scale">
+      <div class="aurora pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+      <div class="relative grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <span class="sticker seal-pulse bg-accent/15 text-accent" style="--sticker-rot: -2deg; border-color: color-mix(in oklab, var(--color-accent) 50%, transparent)">
+            Spoedgeval
+          </span>
+          <h2 class="display-sm mt-5 text-balance text-ink">{hotline.titel}</h2>
+          <p class="mt-4 max-w-md text-pretty leading-relaxed text-muted">{hotline.tekst}</p>
+          <p class="mt-4 text-sm text-muted/80">{hotline.noot}</p>
+
+          <a href={site.telefoonHref} class="btn-primary btn-press mt-8">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 3.5c.4 0 1.6 0 2 .6.3.5.7 1.8.8 2.3.1.4 0 .8-.3 1.1l-1 .9c.8 1.6 2.1 2.9 3.7 3.7l.9-1c.3-.3.7-.4 1.1-.3.5.1 1.8.5 2.3.8.6.4.6 1.6.6 2 0 1.2-1 2.2-2.2 2.1C7.7 18.9 1.1 12.3 2.4 5.7 2.5 4.5 3.4 3.5 4.5 3.5Z" fill="currentColor" />
+            </svg>
+            Bel {site.telefoon}
+          </a>
+        </div>
+
+        <div class="rounded-2xl border border-brand/20 bg-bg/50 p-6">
+          <p class="eyebrow text-brand/80">Buiten openingstijden afhalen</p>
+          <ul class="mt-4 divide-y divide-brand/10">
+            {
+              hotline.opties.map((o) => (
+                <li class="flex items-baseline justify-between gap-4 py-3.5">
+                  <span class="text-sm text-ink">{o.naam}</span>
+                  <span class="font-display text-lg font-semibold text-brand">{euro(o.prijs)}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLOT CTA ============ -->
+  <section class="relative px-5 pb-10 pt-8 text-center sm:px-8" data-bg="#14152e">
+    <div class="mx-auto max-w-3xl">
+      <p class="font-hand text-2xl text-brand sm:text-3xl" data-reveal>Tot snel in het Ministerie</p>
+      <h2 class="display-lg mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 60ms">
+        Wandel <span class="text-brand">binnen</span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 110ms">
+        Het leukste Ministerie van ons Zeeuwse land staat klaar aan de {site.adres.straat}.
+        Voor verse bonbons, een cadeau op maat of gewoon een goed gesprek over chocolade.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3" data-reveal style="--reveal-delay: 160ms">
+        <a href={routeHref} target="_blank" rel="noopener" class="btn-primary btn-press text-lg">Plan je route</a>
+        <a href="/bonbons" class="btn-ghost btn-press text-lg">Bekijk de bonbons</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Map-iframe past zich aan in de donkere look; donkere rand voorkomt witte flits */
+  iframe {
+    background-color: var(--color-surface);
+    color-scheme: light;
+  }
+</style>
+
+<script>
+  // ---- Vandaag-open status (wo t/m za 09:30-17:00, ma/di/zo gesloten) ----
+  (() => {
+    const txt = document.getElementById('open-text');
+    const dot = document.getElementById('open-dot');
+    const ping = document.getElementById('open-ping');
+    if (!txt || !dot || !ping) return;
+
+    const now = new Date();
+    const day = now.getDay(); // 0 = zondag ... 6 = zaterdag
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const openDay = day >= 3 && day <= 6; // wo, do, vr, za
+    const open = openDay && minutes >= 9 * 60 + 30 && minutes < 17 * 60;
+
+    if (open) {
+      txt.textContent = 'Nu geopend, tot 17:00 uur';
+      dot.classList.remove('bg-brand');
+      dot.classList.add('bg-green-400');
+      ping.classList.remove('bg-brand');
+      ping.classList.add('bg-green-400', 'animate-ping');
+    } else {
+      txt.textContent = 'Nu gesloten. Geopend wo t/m za, 09:30 tot 17:00';
+    }
+
+    // Vandaag subtiel markeren in de openingstijdenlijst
+    const dagen = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
+    const vandaag = dagen[day];
+    document.querySelectorAll<HTMLElement>('.cf-dag').forEach((row) => {
+      if (row.dataset.dag === vandaag) {
+        row.classList.add('bg-brand/10', 'ring-1', 'ring-brand/25');
+      }
+    });
+  })();
+
+  // ---- Demo-contactformulier: client-side validatie + bevestiging ----
+  (() => {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const bevestiging = document.getElementById('contact-bevestiging');
+    const opnieuw = document.getElementById('contact-opnieuw');
+    const naamUit = document.getElementById('bevestiging-naam');
+    if (!form || !bevestiging) return;
+
+    const STORE_KEY = 'chocolade-contact-concept';
+    const velden = ['cf-naam', 'cf-email', 'cf-tel', 'cf-onderwerp', 'cf-bericht'];
+
+    const getEl = (id: string) =>
+      document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
+
+    const toonFout = (id: string, toon: boolean) => {
+      const veld = getEl(id);
+      const fout = document.querySelector<HTMLElement>(`.cf-error[data-for="${id}"]`);
+      if (veld) {
+        veld.classList.toggle('!border-accent', toon);
+        veld.setAttribute('aria-invalid', toon ? 'true' : 'false');
+      }
+      if (fout) fout.classList.toggle('hidden', !toon);
+    };
+
+    const geldigEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+    // Concept herstellen uit localStorage
+    try {
+      const ruw = localStorage.getItem(STORE_KEY);
+      if (ruw) {
+        const data = JSON.parse(ruw) as Record<string, string>;
+        velden.forEach((id) => {
+          const el = getEl(id);
+          if (el && data[id] != null) el.value = data[id];
+        });
+      }
+    } catch {
+      // negeren; concept herstellen is optioneel
+    }
+
+    // Concept opslaan tijdens typen
+    const bewaarConcept = () => {
+      try {
+        const data: Record<string, string> = {};
+        velden.forEach((id) => {
+          const el = getEl(id);
+          if (el) data[id] = el.value;
+        });
+        localStorage.setItem(STORE_KEY, JSON.stringify(data));
+      } catch {
+        // negeren
+      }
+    };
+    velden.forEach((id) => {
+      const el = getEl(id);
+      el?.addEventListener('input', bewaarConcept);
+      el?.addEventListener('input', () => toonFout(id, false));
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const naam = (getEl('cf-naam')?.value || '').trim();
+      const email = (getEl('cf-email')?.value || '').trim();
+      const bericht = (getEl('cf-bericht')?.value || '').trim();
+
+      let eersteFout: string | null = null;
+      const checks: Array<[string, boolean]> = [
+        ['cf-naam', naam.length >= 2],
+        ['cf-email', geldigEmail(email)],
+        ['cf-bericht', bericht.length >= 3],
+      ];
+      checks.forEach(([id, ok]) => {
+        toonFout(id, !ok);
+        if (!ok && !eersteFout) eersteFout = id;
+      });
+
+      if (eersteFout) {
+        getEl(eersteFout)?.focus();
+        return;
+      }
+
+      // Geslaagd: bevestiging tonen, formulier verbergen, concept wissen
+      if (naamUit) naamUit.textContent = `${naam}, je bericht is verzegeld`;
+      form.classList.add('hidden');
+      bevestiging.classList.remove('hidden');
+      try {
+        localStorage.removeItem(STORE_KEY);
+      } catch {
+        // negeren
+      }
+      bevestiging.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    opnieuw?.addEventListener('click', () => {
+      form.reset();
+      velden.forEach((id) => toonFout(id, false));
+      bevestiging.classList.add('hidden');
+      form.classList.remove('hidden');
+      getEl('cf-naam')?.focus();
+    });
+  })();
+</script>

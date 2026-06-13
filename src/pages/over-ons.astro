@@ -1,0 +1,762 @@
+---
+import Base from '../layouts/Base.astro';
+import Marquee from '../components/Marquee.astro';
+import SectionHead from '../components/SectionHead.astro';
+import {
+  site,
+  overOns,
+  duurzaamheid,
+  maatwerk,
+  maatwerkGalerij,
+  referenties,
+  kerncijfers,
+  euro,
+} from '../data/site';
+
+// Marquee onder de hero: kernwaarden van het ambacht
+const marqueeItems = [
+  'Met de hand gestort',
+  'Italiaanse Selmi',
+  'Belgisch Callebaut',
+  'Verantwoord & duurzaam',
+  'Sinds 1 juli 2013',
+  'Marco & Manon',
+  'Het leukste Ministerie',
+];
+
+// De twee gezichten achter het Ministerie
+const team = [
+  {
+    naam: 'Marco',
+    rol: 'In het atelier',
+    departement: 'Departement Atelier',
+    tekst:
+      'Marco staat bij de Selmi tempereermachines. Hij stort, vult en garneert iedere bonbon met de hand en bewaakt de smaak en de glans van elke batch.',
+    foto: '/img/bonbons-mould-werk.webp',
+    alt: 'Bonbons in bewerking op de werkbank in het atelier',
+  },
+  {
+    naam: 'Manon',
+    rol: 'Het Ministerie van Strikjes',
+    departement: 'Departement Afwerking',
+    tekst:
+      'Manon verzorgt al sinds de opening in 2013 de handgemaakte cadeaustrikken en de afwerking van elk pakket. De finishing touch die een geschenk persoonlijk maakt.',
+    foto: '/img/strik-herfst-handgemaakt.webp',
+    alt: 'Macro van een handgemaakte cadeaustrik in herfsttinten',
+  },
+];
+
+// Interactieve showpiece: het ambachtelijke proces, stap voor stap (callet tot bonbon)
+const procesStappen = [
+  {
+    nr: 1,
+    titel: 'De callets',
+    kort: 'Belgisch Callebaut',
+    tekst:
+      'We werken uitsluitend met chocolade van het Belgisch topmerk Callebaut, verantwoord en duurzaam geproduceerd. Pure, melk en witte callets gaan de machine in.',
+    foto: '/img/callebaut-callets-bakken.webp',
+    alt: 'Schalen met pure, melk en witte Callebaut-callets',
+  },
+  {
+    nr: 2,
+    titel: 'Tempereren',
+    kort: 'De Selmi doet het werk',
+    tekst:
+      'Onze Italiaanse Selmi continu-tempereermachines brengen de chocolade in precies de juiste conditie. Tempereren bepaalt de glans, de knak en de houdbaarheid.',
+    foto: '/img/atelier-tempereermachine.webp',
+    alt: 'Chocolatier giet warme chocolade uit de blauwe Selmi tempereermachine',
+  },
+  {
+    nr: 3,
+    titel: 'Storten & vullen',
+    kort: 'Alles met de hand',
+    tekst:
+      'De mallen worden met de hand gevuld en de bonbons gevuld met romige of stevige vullingen, of zoals onze zuiderburen zeggen: praline. Dertig tot vijfendertig soorten in wisselende samenstelling.',
+    foto: '/img/bonbons-mould-werk.webp',
+    alt: 'Bonbons in bewerking op de werkbank in het atelier',
+  },
+  {
+    nr: 4,
+    titel: 'Garneren',
+    kort: 'Het laatste detail',
+    tekst:
+      'Elke bonbon krijgt met de hand zijn afwerking. Een gemarmerde toplaag, een fijne lijn, een speels accent. Hierna gaan de bonbons de vitrine in, klaar voor de winkel.',
+    foto: '/img/bonbons-marmer-rij-macro.webp',
+    alt: 'Macro van rijen glanzende bonbons met gemarmerde toplaag',
+  },
+];
+
+// Tijdlijn-achtige mijlpalen (echte kern, plausibel aangevuld)
+const tijdlijn = [
+  { jaar: '2013', titel: 'De deuren openen', tekst: 'Op 1 juli openen Marco en Manon het Ministerie aan de Lange Noordstraat in Middelburg.' },
+  { jaar: 'Atelier', titel: 'Selmi & Callebaut', tekst: 'Italiaanse tempereermachines en Belgische topchocolade vormen samen het hart van het atelier.' },
+  { jaar: 'Maatwerk', titel: 'Prints op chocolade', tekst: 'De Canon printer met eetbare inkt maakt persoonlijk en zakelijk maatwerk een kernactiviteit.' },
+  { jaar: 'Vandaag', titel: 'Het leukste Ministerie', tekst: 'Bonbons, cadeaus, proeverijen en culinaire delicatessen, nog altijd kleinschalig en ambachtelijk.' },
+];
+
+// JSON voor de client-side stepper (typeveilig doorgegeven via een script-tag)
+const stepperData = procesStappen.map((s) => ({ titel: s.titel, tekst: s.tekst }));
+---
+
+<Base
+  title="Over ons & het ambacht"
+  description="Het verhaal achter het Zeeuws Ministerie van Chocolade. Marco en Manon, het ambacht met Selmi en Callebaut, print- en maatwerk, en bijzondere opdrachten. Sinds 2013 in Middelburg."
+>
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden px-5 pb-16 pt-32 sm:px-8 sm:pt-40" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+      <div>
+        <p class="eyebrow text-brand" data-reveal>Het verhaal &middot; Sinds 2013</p>
+        <h1 class="display-lg mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 70ms">
+          Chocolade, behandeld als staatszaak
+        </h1>
+        <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted" data-reveal style="--reveal-delay: 140ms">
+          {overOns.intro}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal style="--reveal-delay: 210ms">
+          <a href="#het-ambacht" class="btn-primary btn-press text-lg">
+            Hoe we werken
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2v11M3.5 9 8 13.5 12.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="/contact" class="btn-ghost btn-press text-lg">Bezoek de winkel</a>
+        </div>
+
+        <p
+          class="font-hand mt-8 max-w-md text-pretty text-xl leading-snug text-brand-soft"
+          data-reveal
+          style="--reveal-delay: 270ms"
+        >
+          &ldquo;{site.motto}&rdquo;
+        </p>
+      </div>
+
+      <!-- Beeld met zegel -->
+      <div class="relative" data-reveal="scale" style="--reveal-delay: 180ms">
+        <div class="absolute -inset-3 rounded-[1.6rem] border border-brand/25" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-[1.3rem] ring-1 ring-brand/30">
+          <div class="aspect-[5/4] overflow-hidden">
+            <img
+              src="/img/winkel-gevel-avond.webp"
+              alt="De verlichte winkelpui 's avonds met gouden naam en rood Middelburgs wapen"
+              class="h-full w-full object-cover"
+              width="960"
+              height="768"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <!-- Rond gouden ministerie-zegel -->
+        <div class="floaty absolute -right-3 -top-4 z-10 h-24 w-24 sm:h-28 sm:w-28" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="h-full w-full drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
+            <defs>
+              <path id="over-seal-arc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none" />
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="#241634" stroke="var(--color-brand)" stroke-width="1.5" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--color-brand)" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.8" />
+            <circle cx="60" cy="60" r="27" fill="var(--color-accent)" />
+            <path d="M60 47c-7 0-11 5-11 11 0 8 11 16 11 16s11-8 11-16c0-6-4-11-11-11Z" fill="#fff" opacity="0.95" />
+            <text class="font-hand" font-size="8.5" letter-spacing="2.4" fill="var(--color-brand)" font-weight="600">
+              <textPath href="#over-seal-arc" startOffset="2%">ZEEUWS MINISTERIE VAN CHOCOLADE</textPath>
+            </text>
+          </svg>
+        </div>
+
+        <span class="sticker floaty floaty--alt absolute -bottom-4 left-5 z-10 bg-surface" style="--sticker-rot: -5deg">Lange Noordstraat 8</span>
+      </div>
+    </div>
+
+    <!-- Kerncijfers -->
+    <div class="relative mx-auto mt-16 max-w-6xl" data-reveal style="--reveal-delay: 120ms">
+      <div class="gilt grid grid-cols-2 gap-px overflow-hidden rounded-3xl lg:grid-cols-4">
+        {
+          kerncijfers.map((c) => (
+            <div class="bg-surface/40 px-5 py-7 text-center sm:px-6 sm:py-8">
+              <p class="font-display text-3xl font-semibold leading-none text-brand sm:text-4xl">
+                {c.count ? (
+                  <span>
+                    <span data-count={c.waarde}>0</span>
+                    {c.achter}
+                  </span>
+                ) : (
+                  <span>{c.waarde}</span>
+                )}
+              </p>
+              <p class="mt-2 text-xs uppercase tracking-wide text-muted/80 sm:text-sm">{c.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Marquee items={marqueeItems} class="bg-accent text-ink" dur="40s" />
+
+  <!-- ============ INTRO: KORTE EDITORIAL OPENING ============ -->
+  <section class="relative px-5 py-24 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow text-brand" data-reveal>Een klein woord vooraf</p>
+        <p class="font-display mt-4 text-balance text-2xl leading-snug text-ink sm:text-3xl" data-reveal style="--reveal-delay: 70ms">
+          Wij zijn Marco en Manon. Samen runnen we het leukste Ministerie van ons Zeeuwse land.
+        </p>
+      </div>
+      <div class="space-y-5 text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 140ms">
+        <p>
+          Wat begon op 1 juli 2013 als een kleine chocolaterie in hartje Middelburg, is uitgegroeid tot een
+          plek waar je het ambacht zelf kunt zien gebeuren. Hier wordt niets in een fabriek gemaakt. Alles
+          ontstaat in ons eigen atelier, met de hand gestort en met de hand gegarneerd.
+        </p>
+        <p>
+          We pakken dingen graag ouderwets aan, met behulp van de telefoon. Een cadeau stellen we in goed
+          overleg samen, een bestelling wordt op maat gemaakt. Die persoonlijke touch geeft net dat beetje
+          extra, en dat vinden we zelf het leukste deel van het werk.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HET AMBACHT (interactieve showpiece) ============ -->
+  <section id="het-ambacht" class="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="Het ambacht"
+        titel="Van callet tot bonbon, in vier stappen"
+        tekst="Bij ons in de winkel kun je zien hoe het ambachtelijke en kleinschalige proces er van dag tot dag uitziet. Volg het hieronder zelf, stap voor stap."
+      />
+
+      <div class="gilt mt-12 grid items-stretch gap-0 overflow-hidden rounded-[1.8rem] lg:grid-cols-[1fr_1.05fr]" data-reveal="scale">
+        <!-- Stappen-navigatie + tekst -->
+        <div class="flex flex-col p-6 sm:p-9">
+          <!-- Voortgangsbalk -->
+          <div class="flex items-center justify-between gap-4">
+            <p class="eyebrow text-brand/80">Het proces</p>
+            <p id="proces-teller" class="font-hand text-sm font-semibold tracking-wider text-brand" aria-live="polite">
+              Stap 1 van {procesStappen.length}
+            </p>
+          </div>
+          <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-bg/60" aria-hidden="true">
+            <div id="proces-balk" class="h-full rounded-full bg-brand transition-[width] duration-500" style={`width: ${(1 / procesStappen.length) * 100}%; transition-timing-function: var(--ease-quint)`}></div>
+          </div>
+
+          <!-- Stap-knoppen -->
+          <div id="proces-knoppen" class="mt-7 flex flex-col gap-2.5" role="tablist" aria-label="Stappen in het proces">
+            {
+              procesStappen.map((s, i) => (
+                <button
+                  type="button"
+                  class="proces-knop btn-press group flex items-center gap-4 rounded-2xl border border-brand/20 p-3.5 text-left transition-colors"
+                  data-step={i}
+                  role="tab"
+                  id={`proces-tab-${i}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  aria-controls="proces-paneel"
+                  tabindex={i === 0 ? '0' : '-1'}
+                >
+                  <span class="proces-nr grid h-10 w-10 shrink-0 place-items-center rounded-full border border-brand/40 font-hand text-base font-semibold text-brand transition-colors">
+                    {s.nr}
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block font-display text-base font-semibold leading-tight text-ink">{s.titel}</span>
+                    <span class="block text-xs text-muted">{s.kort}</span>
+                  </span>
+                </button>
+              ))
+            }
+          </div>
+
+          <!-- Actieve tekst -->
+          <div
+            id="proces-paneel"
+            class="mt-7 rounded-2xl border border-brand/20 bg-bg/50 p-6"
+            role="tabpanel"
+            aria-labelledby="proces-tab-0"
+            tabindex="0"
+          >
+            <p id="proces-stap-titel" class="font-display text-xl font-semibold text-brand">{procesStappen[0].titel}</p>
+            <p id="proces-stap-tekst" class="mt-3 text-sm leading-relaxed text-muted">{procesStappen[0].tekst}</p>
+          </div>
+
+          <!-- Vorige / volgende -->
+          <div class="mt-6 flex items-center gap-3">
+            <button type="button" id="proces-vorige" class="btn-ghost btn-press !px-4 !py-2.5 text-sm" aria-label="Vorige stap">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M14 8H3M7 3.5 2.5 8 7 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Vorige
+            </button>
+            <button type="button" id="proces-volgende" class="btn-primary btn-press !px-4 !py-2.5 text-sm" aria-label="Volgende stap">
+              Volgende
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Beeld bij de actieve stap -->
+        <div class="relative min-h-[320px] overflow-hidden lg:min-h-0">
+          {
+            procesStappen.map((s, i) => (
+              <img
+                src={s.foto}
+                alt={s.alt}
+                class="proces-foto absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+                style={`transition-timing-function: var(--ease-quint); opacity: ${i === 0 ? '1' : '0'}`}
+                data-step={i}
+                width="900"
+                height="900"
+                loading="lazy"
+              />
+            ))
+          }
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/55 via-transparent to-transparent lg:bg-gradient-to-r" aria-hidden="true"></div>
+          <span class="sticker absolute bottom-5 left-5 z-10 bg-bg/80 backdrop-blur" style="--sticker-rot: -3deg">Eigen atelier</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DE GRONDSTOF (editorial, parallax) ============ -->
+  <section class="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+      <div class="relative order-2 lg:order-1" data-reveal="left">
+        <div class="absolute -inset-3 rounded-[1.6rem] border border-brand/25" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-[1.3rem] ring-1 ring-brand/30">
+          <div class="aspect-[5/4] overflow-hidden">
+            <img
+              src="/img/callebaut-callets-bakken.webp"
+              alt="Schalen met pure, melk en witte Callebaut-callets met metalen scheppen tegen donker hout"
+              class="h-full w-full object-cover"
+              data-parallax-img
+              data-speed="0.05"
+              width="960"
+              height="768"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <span class="sticker absolute -bottom-4 left-5 z-10 bg-surface" style="--sticker-rot: -4deg">Belgisch topmerk</span>
+      </div>
+
+      <div class="order-1 lg:order-2">
+        <p class="eyebrow text-brand" data-reveal>De grondstof</p>
+        <h2 class="display-md mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 60ms">
+          Topchocolade, verantwoord gemaakt
+        </h2>
+        <p class="mt-5 max-w-md text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 120ms">
+          {overOns.callebaut}
+        </p>
+
+        <ul class="mt-7 space-y-3" data-reveal style="--reveal-delay: 180ms">
+          {
+            duurzaamheid.map((p) => (
+              <li class="flex items-start gap-3">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" class="mt-1 shrink-0 text-brand" aria-hidden="true">
+                  <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.4" />
+                  <path d="m6 10.2 2.6 2.6L14 7.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="text-sm leading-relaxed text-muted">
+                  <span class="font-semibold text-ink">{p.naam}.</span> {p.tekst}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HET HART VAN HET ATELIER (Selmi, parallax) ============ -->
+  <section class="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-28" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <div class="order-1">
+        <p class="eyebrow text-brand" data-reveal>Het hart van het atelier</p>
+        <h2 class="display-md mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 60ms">
+          De machine die het zware werk doet
+        </h2>
+        <p class="mt-5 max-w-md text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 120ms">
+          {overOns.ambacht}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--reveal-delay: 180ms">
+          <a href="/bonbons" class="btn-primary btn-press">Bekijk de bonbons</a>
+          <a href="/proeverij" class="btn-ghost btn-press">Zelf leren maken</a>
+        </div>
+      </div>
+
+      <div class="relative order-2" data-reveal="right">
+        <div class="absolute -inset-3 rounded-[1.6rem] border border-brand/25" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-[1.3rem] ring-1 ring-brand/30">
+          <div class="aspect-[5/4] overflow-hidden">
+            <img
+              src="/img/atelier-tempereermachine.webp"
+              alt="Chocolatier giet warme chocolade uit de blauwe Selmi tempereermachine over een bonbonmal"
+              class="h-full w-full object-cover"
+              data-parallax-img
+              data-speed="0.05"
+              width="960"
+              height="768"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <span class="sticker absolute -top-4 right-6 z-10 bg-surface" style="--sticker-rot: 5deg">Italiaanse Selmi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HET TEAM ============ -->
+  <section class="relative px-5 py-24 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="De twee gezichten"
+        titel="Marco & Manon"
+        tekst="Ieder met een eigen vak, samen verantwoordelijk voor elk doosje dat de winkel verlaat."
+      />
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        {
+          team.map((p, i) => (
+            <article
+              class="gilt card-pop group relative flex flex-col overflow-hidden rounded-3xl"
+              style={`--pop-rot: ${i % 2 === 0 ? '-0.6deg' : '0.6deg'}; --reveal-delay: ${i * 90}ms`}
+              data-reveal
+            >
+              <div class="relative aspect-[16/11] overflow-hidden">
+                <img
+                  src={p.foto}
+                  alt={p.alt}
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  style="transition-timing-function: var(--ease-quint)"
+                  width="640"
+                  height="440"
+                  loading="lazy"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/85 via-bg/20 to-transparent" aria-hidden="true" />
+                <span class="sticker absolute right-4 top-4 z-10 bg-bg/80 backdrop-blur" style={`--sticker-rot: ${i % 2 === 0 ? '4deg' : '-4deg'}`}>{p.rol}</span>
+              </div>
+              <div class="flex flex-1 flex-col p-6 sm:p-7">
+                <p class="eyebrow text-brand/70">{p.departement}</p>
+                <h3 class="mt-2 font-display text-2xl font-semibold leading-tight text-ink">{p.naam}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{p.tekst}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIJDLIJN ============ -->
+  <section class="relative px-5 py-24 sm:px-8 sm:py-28" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="In het kort"
+        titel="Het Ministerie door de jaren"
+        tekst="Klein begonnen, ambachtelijk gebleven. Een paar markeringen uit ons verhaal."
+        centered
+      />
+
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          tijdlijn.map((t, i) => (
+            <div
+              class="gilt card-pop relative flex flex-col rounded-3xl p-6 sm:p-7"
+              style={`--pop-rot: ${i % 2 === 0 ? '-0.5deg' : '0.5deg'}; --reveal-delay: ${i * 70}ms`}
+              data-reveal
+            >
+              <span class="font-display text-3xl font-semibold text-brand">{t.jaar}</span>
+              <h3 class="mt-3 font-display text-lg font-semibold leading-snug text-ink">{t.titel}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{t.tekst}</p>
+              <hr class="rule-gold mt-5" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRINT- & MAATWERK ============ -->
+  <section class="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="mx-auto max-w-6xl">
+      <div class="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p class="eyebrow text-brand" data-reveal>Kernactiviteit</p>
+          <h2 class="display-md mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 60ms">
+            Prints op chocolade, naar eigen ontwerp
+          </h2>
+          <p class="mt-5 max-w-xl text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 120ms">
+            {maatwerk.intro}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4" data-reveal="right">
+          <div class="rounded-2xl border border-brand/20 bg-surface/50 p-5">
+            <p class="text-xs uppercase tracking-wide text-muted/80">Ontwerpkosten</p>
+            <p class="font-display mt-1 text-2xl font-semibold text-brand">vanaf {euro(maatwerk.ontwerpkostenVanaf)}</p>
+            <p class="text-xs text-muted">per oplage, in overleg</p>
+          </div>
+          <div class="rounded-2xl border border-brand/20 bg-surface/50 p-5">
+            <p class="text-xs uppercase tracking-wide text-muted/80">Eetbare inkt</p>
+            <p class="font-display mt-1 text-2xl font-semibold text-brand">100%</p>
+            <p class="text-xs text-muted">veilig en smaakneutraal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mal-vormen -->
+      <div class="mt-10 grid gap-4 sm:grid-cols-2" data-reveal style="--reveal-delay: 80ms">
+        <div class="gilt rounded-2xl p-6">
+          <p class="eyebrow text-brand/80">Lolly &amp; visitekaartje</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {maatwerk.mallen.lolly.map((m) => (
+              <span class="rounded-full border border-brand/25 bg-bg/40 px-3.5 py-1.5 text-sm text-muted">{m}</span>
+            ))}
+          </div>
+        </div>
+        <div class="gilt rounded-2xl p-6">
+          <p class="eyebrow text-brand/80">Bonbonvormen</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {maatwerk.mallen.bonbon.map((m) => (
+              <span class="rounded-full border border-brand/25 bg-bg/40 px-3.5 py-1.5 text-sm text-muted">{m}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Galerij -->
+      <div class="mt-10 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3">
+        {
+          maatwerkGalerij.map((g, i) => (
+            <div
+              class="card-pop group relative overflow-hidden rounded-2xl ring-1 ring-brand/20"
+              style={`--pop-rot: ${i % 2 === 0 ? '-0.5deg' : '0.5deg'}; --reveal-delay: ${(i % 3) * 70}ms`}
+              data-reveal
+            >
+              <div class="aspect-[4/5] overflow-hidden">
+                <img
+                  src={g.foto}
+                  alt={g.alt}
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  style="transition-timing-function: var(--ease-quint)"
+                  width="520"
+                  height="650"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10" data-reveal>
+        <a href="/cadeaus" class="btn-ghost btn-press">
+          Naar maatwerk en cadeaus
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRESTIGE-OPDRACHTEN ============ -->
+  <section class="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32" data-bg="#14152e">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-5xl">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow text-brand" data-reveal>Met trots gemaakt</p>
+        <h2 class="display-md mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 60ms">
+          Voor bijzondere opdrachten
+        </h2>
+        <p class="mt-5 text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 120ms">
+          Naast de winkel maken we maatwerk voor uiteenlopende gelegenheden en opdrachtgevers. Een greep uit
+          de mooie projecten die we mochten doen.
+        </p>
+      </div>
+
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2">
+        {
+          referenties.map((r, i) => (
+            <li
+              class="gilt card-pop flex items-center gap-4 rounded-2xl px-6 py-5"
+              style={`--pop-rot: ${i % 2 === 0 ? '-0.5deg' : '0.5deg'}; --reveal-delay: ${(i % 2) * 80}ms`}
+              data-reveal
+            >
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-ink ring-1 ring-brand/40">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 2.5 12.4 7l5 .7-3.6 3.5.8 5-4.6-2.4L5.4 16.2l.8-5L2.6 7.7l5-.7L10 2.5Z" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="font-display text-lg font-semibold leading-snug text-ink">{r}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SLOT CTA ============ -->
+  <section class="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="relative mx-auto max-w-5xl overflow-hidden rounded-[2.2rem] border border-brand/25 bg-surface px-6 py-14 text-center sm:px-12 sm:py-16" data-reveal="scale">
+      <div class="aurora pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-2xl">
+        <span class="sticker" style="--sticker-rot: -2deg">Welkom in het Ministerie</span>
+        <h2 class="display-md mt-6 text-balance text-ink">
+          Kom het ambacht zelf zien
+        </h2>
+        <p class="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-muted">
+          Loop binnen aan de {site.adres.straat} in hartje Middelburg, of bel ons gerust. We pakken dingen
+          graag ouderwets aan, met behulp van de telefoon.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a href="/contact" class="btn-primary btn-press text-lg">Plan je bezoek</a>
+          <a href={site.telefoonHref} class="btn-ghost btn-press text-lg">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 3.5c.4 0 1.6 0 2 .6.3.5.7 1.8.8 2.3.1.4 0 .8-.3 1.1l-1 .9c.8 1.6 2.1 2.9 3.7 3.7l.9-1c.3-.3.7-.4 1.1-.3.5.1 1.8.5 2.3.8.6.4.6 1.6.6 2 0 1.2-1 2.2-2.2 2.1C7.7 18.9 1.1 12.3 2.4 5.7 2.5 4.5 3.4 3.5 4.5 3.5Z" fill="currentColor" />
+            </svg>
+            Bel {site.telefoon}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stepper-data voor het ambachtelijke proces (typeveilig naar de client) -->
+  <script type="application/json" id="proces-data" set:html={JSON.stringify(stepperData)}></script>
+</Base>
+
+<style>
+  /* Actieve stap-knop in het proces */
+  .proces-knop {
+    background-color: color-mix(in oklab, var(--color-surface) 60%, transparent);
+  }
+  @media (pointer: fine) {
+    .proces-knop:hover {
+      border-color: color-mix(in oklab, var(--color-brand) 50%, transparent);
+      background-color: color-mix(in oklab, var(--color-brand) 8%, transparent);
+    }
+  }
+  .proces-knop.is-active {
+    border-color: var(--color-brand);
+    background-color: color-mix(in oklab, var(--color-brand) 14%, transparent);
+  }
+  .proces-knop.is-active .proces-nr {
+    background-color: var(--color-brand);
+    color: var(--color-bg);
+    border-color: var(--color-brand);
+  }
+</style>
+
+<script>
+  // ---- Het ambachtelijke proces: interactieve stepper ----
+  type Stap = { titel: string; tekst: string };
+
+  const dataEl = document.getElementById('proces-data');
+  let stappen: Stap[] = [];
+  try {
+    stappen = JSON.parse(dataEl?.textContent || '[]') as Stap[];
+  } catch {
+    stappen = [];
+  }
+
+  const STORE_KEY = 'chocolade-proces-stap';
+  const total = stappen.length;
+
+  const knoppen = Array.from(document.querySelectorAll<HTMLButtonElement>('.proces-knop'));
+  const fotos = Array.from(document.querySelectorAll<HTMLElement>('.proces-foto'));
+  const titelEl = document.getElementById('proces-stap-titel');
+  const tekstEl = document.getElementById('proces-stap-tekst');
+  const tellerEl = document.getElementById('proces-teller');
+  const balkEl = document.getElementById('proces-balk');
+  const vorigeBtn = document.getElementById('proces-vorige') as HTMLButtonElement | null;
+  const volgendeBtn = document.getElementById('proces-volgende') as HTMLButtonElement | null;
+
+  if (knoppen.length && total) {
+    let huidig = 0;
+
+    const render = () => {
+      knoppen.forEach((b, i) => {
+        const on = i === huidig;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      fotos.forEach((f, i) => {
+        f.style.opacity = i === huidig ? '1' : '0';
+      });
+      const s = stappen[huidig];
+      if (titelEl && s) titelEl.textContent = s.titel;
+      if (tekstEl && s) tekstEl.textContent = s.tekst;
+      if (tellerEl) tellerEl.textContent = `Stap ${huidig + 1} van ${total}`;
+      if (balkEl) balkEl.style.width = `${((huidig + 1) / total) * 100}%`;
+      // Knoppen subtiel dimmen bij limiet
+      if (vorigeBtn) {
+        vorigeBtn.disabled = huidig === 0;
+        vorigeBtn.classList.toggle('opacity-40', huidig === 0);
+        vorigeBtn.classList.toggle('pointer-events-none', huidig === 0);
+      }
+      if (volgendeBtn) {
+        volgendeBtn.disabled = huidig === total - 1;
+        volgendeBtn.classList.toggle('opacity-40', huidig === total - 1);
+        volgendeBtn.classList.toggle('pointer-events-none', huidig === total - 1);
+      }
+    };
+
+    const ga = (i: number, focus = false) => {
+      huidig = Math.max(0, Math.min(total - 1, i));
+      render();
+      try {
+        localStorage.setItem(STORE_KEY, String(huidig));
+      } catch {
+        // localStorage kan geblokkeerd zijn; de stepper werkt gewoon door
+      }
+      if (focus) knoppen[huidig]?.focus();
+    };
+
+    knoppen.forEach((b, i) => {
+      b.addEventListener('click', () => ga(i));
+      // Pijltjestoetsen tussen de tabs
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          ga(i + 1 >= total ? 0 : i + 1, true);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          ga(i - 1 < 0 ? total - 1 : i - 1, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          ga(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          ga(total - 1, true);
+        }
+      });
+    });
+
+    vorigeBtn?.addEventListener('click', () => ga(huidig - 1));
+    volgendeBtn?.addEventListener('click', () => ga(huidig + 1));
+
+    // Eerder bekeken stap herstellen
+    let start = 0;
+    try {
+      const saved = Number(localStorage.getItem(STORE_KEY));
+      if (Number.isInteger(saved) && saved >= 0 && saved < total) start = saved;
+    } catch {
+      start = 0;
+    }
+    huidig = start;
+    render();
+  }
+</script>

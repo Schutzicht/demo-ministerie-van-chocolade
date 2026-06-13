@@ -1,0 +1,734 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Marquee from '../components/Marquee.astro';
+import {
+  site,
+  cadeausIntro,
+  geschenkpakketten,
+  zeeuwseCadeauartikelen,
+  strikjes,
+  bezorgen,
+  bonbons,
+  euro,
+} from '../data/site';
+
+// Bonbons met een aparte foto eerst tonen in de samensteller (oogt rijker),
+// daarna de rest in de bestaande volgorde.
+const bouwBonbons = [...bonbons].sort((a, b) => (b.foto ? 1 : 0) - (a.foto ? 1 : 0));
+
+// Doosgroottes voor de samensteller. Prijs per doosje is afgeleid van het
+// echte prijsanker (250 gram = 25 euro, 500 gram = 50 euro). Eén bonbon weegt
+// ongeveer 10 gram, dus 6 bonbons ~ klein doosje, 12 ~ 250 gram, 24 ~ 500 gram.
+const doosMaten = [
+  { plekken: 6, naam: 'Klein decreet', prijs: 14, gewicht: 'circa 120 gram' },
+  { plekken: 12, naam: 'Departementsdoos', prijs: 25, gewicht: 'circa 250 gram' },
+  { plekken: 24, naam: 'Staatszaak', prijs: 50, gewicht: 'circa 500 gram' },
+];
+
+const marqueeItems = [
+  'Persoonlijk samengesteld',
+  'Handgemaakte strik',
+  'Bezorgd op Walcheren',
+  'Zeeuwse streekproducten',
+  'In goed overleg',
+  'Cadeau-klaar',
+];
+
+// Strik-prijs per stuk voor de optionele toevoeging in de samensteller.
+const strikPerStuk = +(strikjes.prijsPer10 / 10).toFixed(2);
+---
+
+<Base
+  title="Cadeaus"
+  description="Kant-en-klare geschenkpakketten en je eigen ministeriedoosje samenstellen. Handgemaakte bonbons, Zeeuwse streekproducten en een handgemaakte strik uit het Ministerie van Strikjes."
+>
+  <PageHero
+    kicker="Departement Cadeaus"
+    titel="Een cadeau dat staatszaak wordt"
+    tekst={cadeausIntro}
+    foto="/img/cadeaupakket-cava-glazen.webp"
+    alt="Cadeaupakket met cava, glazen en geprinte chocoladerepen, afgewerkt met een rode strik"
+    ratio="4/5"
+  >
+    <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal style="--reveal-delay: 220ms">
+      <a href="#samensteller" class="btn-primary btn-press text-lg">
+        Stel je doosje samen
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a href="#pakketten" class="btn-ghost btn-press text-lg">Bekijk de pakketten</a>
+    </div>
+  </PageHero>
+
+  <Marquee items={marqueeItems} class="bg-accent text-ink" dur="38s" />
+
+  <!-- ============ KANT-EN-KLARE PAKKETTEN ============ -->
+  <section id="pakketten" class="relative px-5 py-20 sm:px-8 sm:py-28" data-bg="#14152e">
+    <div class="mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="Kant-en-klaar"
+        titel="Pakketten uit de winkel"
+        tekst="Wandel binnen en kies een pakket dat klaarstaat, of laat ons in goed overleg iets samenstellen dat precies bij de gelegenheid past."
+      />
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          geschenkpakketten.map((p, i) => (
+            <article
+              class="card-pop gilt group flex flex-col overflow-hidden rounded-[1.4rem]"
+              data-reveal
+              style={`--reveal-delay: ${i * 90}ms; --pop-rot: ${i % 2 === 0 ? -0.4 : 0.4}deg`}
+            >
+              <div class="relative aspect-[5/4] overflow-hidden">
+                <img
+                  src={p.foto}
+                  alt={p.alt}
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  width="640"
+                  height="512"
+                  loading="lazy"
+                />
+                {p.prijs !== undefined && (
+                  <span class="sticker absolute right-3 top-3 bg-bg/80 backdrop-blur" style="--sticker-rot: 3deg">
+                    {p.vanaf ? 'vanaf ' : ''}
+                    {euro(p.prijs)}
+                  </span>
+                )}
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="font-display text-2xl font-semibold text-ink">{p.naam}</h3>
+                <p class="mt-3 text-pretty text-sm leading-relaxed text-muted">{p.beschrijving}</p>
+                <ul class="mt-5 space-y-2 border-t border-brand/15 pt-5 text-sm text-muted">
+                  {p.bevat.map((b) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg class="mt-1 shrink-0 text-brand" width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                        <path d="M7 0c.6 3.8 3.2 6.4 7 7-3.8.6-6.4 3.2-7 7-.6-3.8-3.2-6.4-7-7 3.8-.6 6.4-3.2 7-7Z" />
+                      </svg>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={`mailto:${site.email}?subject=${encodeURIComponent('Cadeaupakket: ' + p.naam)}&body=${encodeURIComponent('Hallo Marco en Manon,\n\nIk heb interesse in het pakket "' + p.naam + '". Kunnen jullie me laten weten wat er mogelijk is?\n\nMet vriendelijke groet,\n')}`}
+                  class="btn-ghost btn-press mt-6 w-full justify-center"
+                >
+                  Vraag dit pakket aan
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOWPIECE: DOOSJE SAMENSTELLEN ============ -->
+  <section id="samensteller" class="relative px-5 py-20 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="aurora pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-brand" data-reveal>Doe-het-zelf decreet</p>
+        <h2 class="display-md mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 60ms">
+          Stel je eigen ministeriedoosje samen
+        </h2>
+        <p class="mt-5 text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 120ms">
+          Kies de grootte van je doosje, vul het met bonbons naar keuze en zie de prijs meteen meelopen.
+          Klaar? Dan zetten we je samenstelling in een mail die je zo naar ons kunt sturen.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-start">
+        <!-- Linkerkolom: stap 1 doosgrootte + stap 2 bonbons -->
+        <div data-reveal style="--reveal-delay: 60ms">
+          <!-- Stap 1: doosgrootte -->
+          <div class="gilt rounded-[1.4rem] p-6 sm:p-7">
+            <div class="flex items-center gap-3">
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand font-display text-sm font-semibold text-bg">1</span>
+              <h3 class="font-display text-xl font-semibold text-ink">Kies je doosgrootte</h3>
+            </div>
+            <div class="mt-5 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Doosgrootte">
+              {
+                doosMaten.map((d, i) => (
+                  <button
+                    type="button"
+                    class="dz-size btn-press rounded-2xl border border-brand/25 bg-bg/30 p-4 text-left transition-colors"
+                    data-plekken={d.plekken}
+                    data-prijs={d.prijs}
+                    data-naam={d.naam}
+                    role="radio"
+                    aria-checked={i === 0 ? 'true' : 'false'}
+                  >
+                    <span class="block font-display text-lg font-semibold text-ink">{d.naam}</span>
+                    <span class="dz-size-count mt-1 block text-sm text-brand">{d.plekken} bonbons</span>
+                    <span class="mt-0.5 block text-xs text-muted/80">{d.gewicht}</span>
+                    <span class="mt-2 block text-sm font-semibold text-ink">{euro(d.prijs)}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Stap 2: bonbons kiezen -->
+          <div class="gilt mt-6 rounded-[1.4rem] p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand font-display text-sm font-semibold text-bg">2</span>
+                <h3 class="font-display text-xl font-semibold text-ink">Vul je doosje</h3>
+              </div>
+              <p id="dz-teller" class="text-sm font-medium text-muted" aria-live="polite">
+                Nog <span class="font-semibold text-brand">6</span> plekken vrij
+              </p>
+            </div>
+
+            <ul class="mt-5 max-h-[26rem] space-y-2.5 overflow-y-auto pr-1" id="dz-lijst">
+              {
+                bouwBonbons.map((b) => (
+                  <li
+                    class="dz-item flex items-center gap-3 rounded-2xl border border-brand/15 bg-bg/30 p-2.5 transition-colors"
+                    data-naam={b.naam}
+                  >
+                    {b.foto ? (
+                      <img src={b.foto} alt={b.naam} class="h-12 w-12 shrink-0 rounded-xl object-cover" width="48" height="48" loading="lazy" />
+                    ) : (
+                      <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent/40 ring-1 ring-brand/30" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 14 14" fill="currentColor" class="text-brand/80">
+                          <path d="M7 0c.6 3.8 3.2 6.4 7 7-3.8.6-6.4 3.2-7 7-.6-3.8-3.2-6.4-7-7 3.8-.6 6.4-3.2 7-7Z" />
+                        </svg>
+                      </span>
+                    )}
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate text-sm font-semibold text-ink">{b.naam}</p>
+                      <p class="truncate text-xs text-muted">
+                        {b.categorie}
+                        {b.limited ? ' . limited' : ''}
+                      </p>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        class="dz-min btn-press grid h-8 w-8 place-items-center rounded-full border border-brand/30 text-ink transition-colors hover:border-brand disabled:opacity-30"
+                        aria-label={`Eén ${b.naam} minder`}
+                        disabled
+                      >
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                      </button>
+                      <span class="dz-qty w-5 text-center text-sm font-semibold tabular-nums text-ink" aria-live="polite">0</span>
+                      <button
+                        type="button"
+                        class="dz-plus btn-press grid h-8 w-8 place-items-center rounded-full border border-brand/30 text-ink transition-colors hover:border-brand disabled:opacity-30"
+                        aria-label={`Eén ${b.naam} meer`}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 3v8M3 7h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                      </button>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- Rechterkolom: samenvatting (sticky op desktop) -->
+        <aside class="lg:sticky lg:top-28" data-reveal="right" style="--reveal-delay: 140ms">
+          <div class="gilt overflow-hidden rounded-[1.6rem]">
+            <div class="border-b border-brand/15 bg-bg/40 p-6">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-display text-xl font-semibold text-ink">Jouw doosje</h3>
+                <span class="sticker" style="--sticker-rot: -3deg">Op maat</span>
+              </div>
+              <p class="mt-1 text-sm text-muted">
+                <span id="dz-doosnaam" class="font-medium text-brand">Klein decreet</span>
+                <span id="dz-doosmaat"> . tot 6 bonbons</span>
+              </p>
+            </div>
+
+            <div class="p-6">
+              <!-- gevulde lijst -->
+              <ul id="dz-summary" class="space-y-2 text-sm"></ul>
+              <p id="dz-empty" class="text-sm leading-relaxed text-muted">
+                Je doosje is nog leeg. Voeg hierboven bonbons toe en je ziet ze hier verschijnen.
+              </p>
+
+              <!-- voortgangsbalk -->
+              <div class="mt-5">
+                <div class="h-2 w-full overflow-hidden rounded-full bg-bg/60">
+                  <div id="dz-bar" class="h-full rounded-full bg-brand transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p class="mt-2 text-xs text-muted">
+                  <span id="dz-gevuld">0</span> van <span id="dz-totaal">6</span> plekken gevuld
+                </p>
+              </div>
+
+              <!-- optionele strik -->
+              <label class="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-brand/20 bg-bg/30 p-3.5">
+                <input id="dz-strik" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-brand)]" />
+                <span class="text-sm">
+                  <span class="font-semibold text-ink">Handgemaakte strik erbij</span>
+                  <span class="block text-xs text-muted">Uit het Ministerie van Strikjes. {euro(strikPerStuk)} per stuk.</span>
+                </span>
+              </label>
+
+              <!-- prijs -->
+              <div class="mt-5 flex items-end justify-between border-t border-brand/15 pt-5">
+                <span class="text-sm text-muted">Totaalprijs</span>
+                <span id="dz-prijs" class="font-display text-3xl font-semibold text-brand">{euro(14)}</span>
+              </div>
+
+              <!-- bestel-knop -->
+              <a id="dz-bestel" href="#" class="btn-primary btn-press mt-5 w-full justify-center text-base">
+                Bestel dit doosje
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <button id="dz-reset" type="button" class="btn-press mt-2 w-full rounded-full py-2 text-xs font-medium text-muted transition-colors hover:text-brand">
+                Begin opnieuw
+              </button>
+              <p class="mt-3 text-center text-xs leading-relaxed text-muted/70">
+                Dit is een demo. Je bestelling opent een mail met de samenstelling, je betaalt en bevestigt in overleg.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MINISTERIE VAN STRIKJES ============ -->
+  <section class="relative px-5 py-20 sm:px-8 sm:py-28" data-bg="#14152e">
+    <div class="mx-auto max-w-6xl">
+      <div class="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+        <div class="relative order-2 lg:order-1" data-reveal="left">
+          <div class="absolute -inset-3 rounded-[1.6rem] border border-brand/25" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[1.3rem] ring-1 ring-brand/30">
+            <img
+              src={strikjes.foto}
+              alt="Kleurrijke handgemaakte cadeaustrikken uit het Ministerie van Strikjes"
+              class="aspect-[5/4] w-full object-cover"
+              width="720"
+              height="576"
+              loading="lazy"
+            />
+          </div>
+          <span class="sticker floaty absolute -right-2 -top-3 bg-bg/80 backdrop-blur" style="--sticker-rot: 6deg">80% gerecycled</span>
+        </div>
+
+        <div class="order-1 lg:order-2">
+          <p class="eyebrow text-brand" data-reveal>{strikjes.titel}</p>
+          <h2 class="display-md mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 60ms">
+            De finishing touch op elk geschenk
+          </h2>
+          <p class="mt-5 text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 120ms">
+            {strikjes.intro}
+          </p>
+
+          <ul class="mt-6 grid gap-2.5 sm:grid-cols-2" data-reveal style="--reveal-delay: 160ms">
+            {
+              strikjes.kenmerken.map((k) => (
+                <li class="flex items-start gap-2.5 text-sm text-muted">
+                  <svg class="mt-1 shrink-0 text-brand" width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                    <path d="M7 0c.6 3.8 3.2 6.4 7 7-3.8.6-6.4 3.2-7 7-.6-3.8-3.2-6.4-7-7 3.8-.6 6.4-3.2 7-7Z" />
+                  </svg>
+                  <span>{k}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-7 flex flex-wrap items-center gap-2.5" data-reveal style="--reveal-delay: 200ms">
+            {
+              strikjes.varianten.map((v) => (
+                <span class="rounded-full border border-brand/25 px-3.5 py-1.5 text-xs font-medium text-muted">{v}</span>
+              ))
+            }
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-brand/15 pt-6" data-reveal style="--reveal-delay: 240ms">
+            <p class="text-sm text-muted">
+              <span class="font-display text-2xl font-semibold text-brand">{euro(strikjes.prijsPer10)}</span> per 10 stuks
+            </p>
+            <p class="text-sm text-muted">Maat {strikjes.maat}, custom kleuren mogelijk</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ZEEUWSE CADEAUARTIKELEN ============ -->
+  <section class="relative px-5 py-16 sm:px-8 sm:py-24" data-bg="#1c1233">
+    <div class="mx-auto max-w-6xl">
+      <div class="gilt overflow-hidden rounded-[1.6rem] p-7 sm:p-10" data-reveal="scale">
+        <div class="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-center">
+          <div>
+            <p class="eyebrow text-brand">In de oestermand</p>
+            <h2 class="display-sm mt-3 text-balance text-ink">Zeeuwse cadeauartikelen erbij</h2>
+            <p class="mt-4 text-pretty leading-relaxed text-muted">
+              Combineer je bonbons en streekproducten met een echt Zeeuws cadeauartikel.
+              Samen in een feestelijke oestermand wordt het een geschenk met een Walcherse handtekening.
+            </p>
+            <a
+              href="/contact"
+              class="btn-ghost btn-press mt-7"
+            >
+              Bespreek een mand op maat
+            </a>
+          </div>
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {
+              zeeuwseCadeauartikelen.map((a, i) => (
+                <li
+                  class="flex items-center gap-3 rounded-2xl border border-brand/15 bg-bg/30 p-4"
+                  data-reveal
+                  style={`--reveal-delay: ${i * 70}ms`}
+                >
+                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/40 ring-1 ring-brand/30" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" class="text-brand">
+                      <path d="M7 0c.6 3.8 3.2 6.4 7 7-3.8.6-6.4 3.2-7 7-.6-3.8-3.2-6.4-7-7 3.8-.6 6.4-3.2 7-7Z" />
+                    </svg>
+                  </span>
+                  <span class="text-sm font-medium text-ink">{a}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEZORGEN & VERZENDEN ============ -->
+  <section class="relative px-5 py-16 sm:px-8 sm:py-24" data-bg="#14152e">
+    <div class="mx-auto max-w-6xl">
+      <SectionHead
+        eyebrow="Naar de ontvanger"
+        titel="Bezorgen en verzenden"
+        tekst={bezorgen.intro}
+      />
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          bezorgen.tarieven.map((t, i) => (
+            <div class="gilt rounded-[1.4rem] p-6" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-display text-xl font-semibold text-ink">{t.gebied}</h3>
+                <span class="font-display text-lg font-semibold text-brand">{euro(t.kosten)}</span>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{t.tekst}</p>
+            </div>
+          ))
+        }
+        <div class="gilt rounded-[1.4rem] p-6" data-reveal style="--reveal-delay: 160ms">
+          <h3 class="font-display text-xl font-semibold text-ink">Verzenden</h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">{bezorgen.verzenden}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-28" data-bg="#1c1233">
+    <div class="aurora pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <span class="sticker seal-pulse mx-auto bg-accent text-ink" style="--sticker-rot: -3deg" data-reveal>Bel de Hot Line</span>
+      <h2 class="display-md mt-6 text-balance text-ink" data-reveal style="--reveal-delay: 70ms">
+        Liever even sparren over het perfecte cadeau?
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-muted" data-reveal style="--reveal-delay: 130ms">
+        We pakken dingen graag ouderwets aan, met de telefoon. Bel of mail ons en we stellen samen iets
+        samen dat precies bij de gelegenheid en de ontvanger past.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3" data-reveal style="--reveal-delay: 190ms">
+        <a href={site.telefoonHref} class="btn-primary btn-press text-lg">
+          Bel {site.telefoon}
+        </a>
+        <a
+          href={`mailto:${site.email}?subject=${encodeURIComponent('Cadeau-advies')}`}
+          class="btn-ghost btn-press text-lg"
+        >
+          Mail ons
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ============================================================
+    //  Ministeriedoosje-samensteller
+    // ============================================================
+    const STORAGE_KEY = 'chocolade-doosje';
+    const EMAIL = 'info@ministerievanchocolade.nl';
+
+    type DoosMaat = { plekken: number; naam: string; prijs: number };
+
+    const root = document.getElementById('samensteller');
+    if (root) {
+      const sizeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.dz-size'));
+      const items = Array.from(root.querySelectorAll<HTMLLIElement>('.dz-item'));
+      const tellerEl = document.getElementById('dz-teller');
+      const summaryEl = document.getElementById('dz-summary');
+      const emptyEl = document.getElementById('dz-empty');
+      const barEl = document.getElementById('dz-bar');
+      const gevuldEl = document.getElementById('dz-gevuld');
+      const totaalEl = document.getElementById('dz-totaal');
+      const prijsEl = document.getElementById('dz-prijs');
+      const doosnaamEl = document.getElementById('dz-doosnaam');
+      const doosmaatEl = document.getElementById('dz-doosmaat');
+      const bestelEl = document.getElementById('dz-bestel') as HTMLAnchorElement | null;
+      const resetEl = document.getElementById('dz-reset');
+      const strikEl = document.getElementById('dz-strik') as HTMLInputElement | null;
+      const strikPerStuk = 0.49;
+
+      // staat
+      let maat: DoosMaat = readSize(sizeBtns[0]);
+      const counts = new Map<string, number>(); // bonbon-naam -> aantal
+
+      function readSize(btn: HTMLButtonElement): DoosMaat {
+        return {
+          plekken: Number(btn.dataset.plekken || 6),
+          naam: btn.dataset.naam || 'Doosje',
+          prijs: Number(btn.dataset.prijs || 0),
+        };
+      }
+
+      function fmtEuro(n: number): string {
+        if (n === 0) return 'Gratis';
+        if (Number.isInteger(n)) return '€ ' + n + ',-';
+        return '€ ' + n.toFixed(2).replace('.', ',');
+      }
+
+      function totaalGevuld(): number {
+        let t = 0;
+        counts.forEach((v) => (t += v));
+        return t;
+      }
+
+      function totaalPrijs(): number {
+        let p = maat.prijs;
+        if (strikEl && strikEl.checked) p += strikPerStuk;
+        return p;
+      }
+
+      function save() {
+        try {
+          const payload = {
+            maat: maat.naam,
+            plekken: maat.plekken,
+            strik: !!(strikEl && strikEl.checked),
+            bonbons: Array.from(counts.entries()).filter(([, v]) => v > 0),
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          /* localStorage kan geblokkeerd zijn; stil falen */
+        }
+      }
+
+      function restore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          // doosmaat terugzetten
+          const btn = sizeBtns.find((b) => b.dataset.naam === data.maat);
+          if (btn) {
+            sizeBtns.forEach((b) => b.setAttribute('aria-checked', 'false'));
+            btn.setAttribute('aria-checked', 'true');
+            maat = readSize(btn);
+          }
+          if (strikEl && typeof data.strik === 'boolean') strikEl.checked = data.strik;
+          if (Array.isArray(data.bonbons)) {
+            for (const entry of data.bonbons) {
+              if (Array.isArray(entry) && entry.length === 2) {
+                counts.set(String(entry[0]), Number(entry[1]) || 0);
+              }
+            }
+          }
+          // overschot wegsnijden als het in een kleiner doosje wordt geladen
+          trimNaarMaat();
+        } catch (e) {
+          /* genegeerd */
+        }
+      }
+
+      function trimNaarMaat() {
+        let over = totaalGevuld() - maat.plekken;
+        if (over <= 0) return;
+        // snijd weg vanaf het einde van de actieve items
+        for (let i = items.length - 1; i >= 0 && over > 0; i--) {
+          const naam = items[i].dataset.naam || '';
+          let q = counts.get(naam) || 0;
+          while (q > 0 && over > 0) {
+            q--;
+            over--;
+          }
+          if (q > 0) counts.set(naam, q);
+          else counts.delete(naam);
+        }
+      }
+
+      function render() {
+        const gevuld = totaalGevuld();
+        const vrij = Math.max(0, maat.plekken - gevuld);
+        const vol = gevuld >= maat.plekken;
+
+        // teller
+        if (tellerEl) {
+          if (vol) {
+            tellerEl.innerHTML = '<span class="font-semibold text-brand">Doosje is vol</span>';
+          } else {
+            tellerEl.innerHTML =
+              'Nog <span class="font-semibold text-brand">' + vrij + '</span> ' + (vrij === 1 ? 'plek' : 'plekken') + ' vrij';
+          }
+        }
+
+        // doosnaam + maat
+        if (doosnaamEl) doosnaamEl.textContent = maat.naam;
+        if (doosmaatEl) doosmaatEl.textContent = ' · tot ' + maat.plekken + ' bonbons';
+
+        // per item: qty, knoppen, at-limit-state
+        items.forEach((li) => {
+          const naam = li.dataset.naam || '';
+          const q = counts.get(naam) || 0;
+          const qtyEl = li.querySelector('.dz-qty') as HTMLElement | null;
+          const minBtn = li.querySelector('.dz-min') as HTMLButtonElement | null;
+          const plusBtn = li.querySelector('.dz-plus') as HTMLButtonElement | null;
+          if (qtyEl) qtyEl.textContent = String(q);
+          if (minBtn) minBtn.disabled = q === 0;
+          if (plusBtn) plusBtn.disabled = vol;
+          li.classList.toggle('dz-item--active', q > 0);
+          li.classList.toggle('dz-item--locked', vol && q === 0);
+        });
+
+        // size-knoppen state
+        sizeBtns.forEach((b) => {
+          const actief = b.getAttribute('aria-checked') === 'true';
+          b.classList.toggle('dz-size--active', actief);
+        });
+
+        // samenvatting
+        if (summaryEl && emptyEl) {
+          const gekozen = Array.from(counts.entries()).filter(([, v]) => v > 0);
+          summaryEl.innerHTML = '';
+          if (gekozen.length === 0) {
+            emptyEl.style.display = '';
+          } else {
+            emptyEl.style.display = 'none';
+            for (const [naam, q] of gekozen) {
+              const row = document.createElement('li');
+              row.className = 'flex items-center justify-between gap-3 border-b border-brand/10 pb-2';
+              const left = document.createElement('span');
+              left.className = 'min-w-0 flex-1 truncate text-ink';
+              left.textContent = naam;
+              const right = document.createElement('span');
+              right.className = 'shrink-0 font-semibold tabular-nums text-brand';
+              right.textContent = '× ' + q;
+              row.appendChild(left);
+              row.appendChild(right);
+              summaryEl.appendChild(row);
+            }
+          }
+        }
+
+        // voortgang
+        const pct = maat.plekken > 0 ? Math.min(100, (gevuld / maat.plekken) * 100) : 0;
+        if (barEl) barEl.style.width = pct + '%';
+        if (gevuldEl) gevuldEl.textContent = String(gevuld);
+        if (totaalEl) totaalEl.textContent = String(maat.plekken);
+
+        // prijs
+        if (prijsEl) prijsEl.textContent = fmtEuro(totaalPrijs());
+
+        // mailto bijwerken
+        if (bestelEl) {
+          const gekozen = Array.from(counts.entries()).filter(([, v]) => v > 0);
+          const regels = gekozen.map(([naam, q]) => '- ' + naam + ' x ' + q).join('\n');
+          const strikTekst = strikEl && strikEl.checked ? '\nMet een handgemaakte strik erbij.' : '';
+          const body =
+            'Hallo Marco en Manon,\n\n' +
+            'Ik wil graag een ministeriedoosje bestellen.\n\n' +
+            'Doosgrootte: ' + maat.naam + ' (tot ' + maat.plekken + ' bonbons)\n' +
+            'Aantal bonbons gekozen: ' + gevuld + ' van ' + maat.plekken + '\n\n' +
+            'Mijn bonbons:\n' + (regels || '- (nog niets gekozen)') + strikTekst + '\n\n' +
+            'Totaalprijs (indicatie): ' + fmtEuro(totaalPrijs()) + '\n\n' +
+            'Graag hoor ik hoe ik kan betalen en wanneer ik het kan afhalen of laten bezorgen.\n\n' +
+            'Met vriendelijke groet,\n';
+          const subject = 'Bestelling ministeriedoosje (' + maat.naam + ')';
+          bestelEl.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          const leeg = gevuld === 0;
+          bestelEl.classList.toggle('pointer-events-none', leeg);
+          bestelEl.classList.toggle('opacity-50', leeg);
+          bestelEl.setAttribute('aria-disabled', leeg ? 'true' : 'false');
+        }
+
+        save();
+      }
+
+      // ---- events ----
+      sizeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sizeBtns.forEach((b) => b.setAttribute('aria-checked', 'false'));
+          btn.setAttribute('aria-checked', 'true');
+          maat = readSize(btn);
+          trimNaarMaat();
+          render();
+        });
+      });
+
+      items.forEach((li) => {
+        const naam = li.dataset.naam || '';
+        const plusBtn = li.querySelector('.dz-plus') as HTMLButtonElement | null;
+        const minBtn = li.querySelector('.dz-min') as HTMLButtonElement | null;
+        plusBtn?.addEventListener('click', () => {
+          if (totaalGevuld() >= maat.plekken) return;
+          counts.set(naam, (counts.get(naam) || 0) + 1);
+          render();
+        });
+        minBtn?.addEventListener('click', () => {
+          const q = counts.get(naam) || 0;
+          if (q <= 1) counts.delete(naam);
+          else counts.set(naam, q - 1);
+          render();
+        });
+      });
+
+      strikEl?.addEventListener('change', render);
+
+      resetEl?.addEventListener('click', () => {
+        counts.clear();
+        if (strikEl) strikEl.checked = false;
+        sizeBtns.forEach((b) => b.setAttribute('aria-checked', 'false'));
+        sizeBtns[0].setAttribute('aria-checked', 'true');
+        maat = readSize(sizeBtns[0]);
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          /* genegeerd */
+        }
+        render();
+      });
+
+      restore();
+      render();
+    }
+  </script>
+
+  <style>
+    .dz-size--active {
+      border-color: var(--color-brand);
+      background-color: color-mix(in oklab, var(--color-brand) 14%, transparent);
+      box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand) 40%, transparent) inset;
+    }
+    .dz-item--active {
+      border-color: color-mix(in oklab, var(--color-brand) 45%, transparent);
+      background-color: color-mix(in oklab, var(--color-brand) 8%, transparent);
+    }
+    .dz-item--locked {
+      opacity: 0.55;
+    }
+    #dz-bestel[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+  </style>
+</Base>

@@ -1,0 +1,197 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.naam}` : `${site.naamVol}`;
+const desc = description ?? site.beschrijving;
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#14152e" />
+    <link rel="icon" type="image/png" href="/brand/mark-favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..700&family=Inter:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/img/winkel-gevel-avond.webp" />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body class="grain relative min-h-screen antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand focus:px-5 focus:py-2 focus:text-bg"
+      >Naar inhoud</a
+    >
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import Lenis from 'lenis';
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // ---- Lenis smooth scroll ----
+      if (!reduce) {
+        const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const id = a.getAttribute('href');
+            if (id && id.length > 1) {
+              const el = document.querySelector(id);
+              if (el) {
+                e.preventDefault();
+                lenis.scrollTo(el as HTMLElement, { offset: -90 });
+              }
+            }
+          });
+        });
+      }
+
+      // ---- Scroll reveal ----
+      const reveals = document.querySelectorAll('[data-reveal]');
+      if (reveals.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                (entry.target as HTMLElement).classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+        );
+        reveals.forEach((el) => io.observe(el));
+      }
+
+      // ---- Scroll-driven achtergrondkleur-morph ----
+      const bgSections = Array.from(document.querySelectorAll<HTMLElement>('[data-bg]'));
+      if (bgSections.length) {
+        let raf2 = false;
+        const applyBg = () => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let active = bgSections[0];
+          for (const s of bgSections) if (s.offsetTop <= mid) active = s;
+          const col = active.dataset.bg;
+          if (col) document.body.style.backgroundColor = col;
+          raf2 = false;
+        };
+        applyBg();
+        window.addEventListener('scroll', () => {
+          if (!raf2) { requestAnimationFrame(applyBg); raf2 = true; }
+        }, { passive: true });
+        window.addEventListener('resize', applyBg, { passive: true });
+      }
+
+      // ---- Nav scroll state ----
+      const nav = document.getElementById('site-nav');
+      if (nav) {
+        const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      // ---- Tel-animatie voor cijfers (data-count) ----
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      if (counters.length) {
+        const ease = (t: number) => 1 - Math.pow(1 - t, 4);
+        const io2 = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target as HTMLElement;
+            io2.unobserve(el);
+            const target = Number(el.dataset.count || 0);
+            const dec = Number(el.dataset.decimals || 0);
+            const dur = 1400;
+            const t0 = performance.now();
+            const tick = (now: number) => {
+              const p = Math.min(1, (now - t0) / dur);
+              el.textContent = (target * ease(p)).toFixed(dec).replace('.', ',');
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            if (reduce) el.textContent = target.toFixed(dec).replace('.', ',');
+            else requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.5 });
+        counters.forEach((el) => io2.observe(el));
+      }
+
+      // ---- Viewport-parallax voor beelden (data-parallax-img) ----
+      if (!reduce) {
+        const pimgs = document.querySelectorAll<HTMLElement>('[data-parallax-img]');
+        if (pimgs.length) {
+          let t2 = false;
+          const updImg = () => {
+            const vh = window.innerHeight;
+            pimgs.forEach((el) => {
+              const speed = Number(el.dataset.speed || 0.06);
+              const r = el.getBoundingClientRect();
+              const off = (r.top + r.height / 2 - vh / 2) * speed;
+              el.style.transform = `translate3d(0, ${(-off).toFixed(1)}px, 0) scale(1.15)`;
+            });
+            t2 = false;
+          };
+          updImg();
+          window.addEventListener('scroll', () => { if (!t2) { requestAnimationFrame(updImg); t2 = true; } }, { passive: true });
+          window.addEventListener('resize', updImg, { passive: true });
+        }
+      }
+
+      // ---- Hero-parallax (data-parallax = snelheid) ----
+      if (!reduce) {
+        const layers = document.querySelectorAll<HTMLElement>('[data-parallax]');
+        if (layers.length) {
+          let ticking = false;
+          const update = () => {
+            const y = window.scrollY;
+            layers.forEach((l) => {
+              const s = Number(l.dataset.parallax || 0.2);
+              l.style.transform = `translate3d(0, ${y * s}px, 0)`;
+            });
+            ticking = false;
+          };
+          window.addEventListener(
+            'scroll',
+            () => {
+              if (!ticking) {
+                requestAnimationFrame(update);
+                ticking = true;
+              }
+            },
+            { passive: true }
+          );
+        }
+      }
+    </script>
+  </body>
+</html>

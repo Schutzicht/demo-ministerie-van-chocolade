@@ -1,0 +1,43 @@
+---
+// Subpagina-hero: decreet-kicker, grote serif-titel en een goud-ingelijst beeld rechts.
+interface Props {
+  kicker: string;
+  titel: string;
+  tekst?: string;
+  foto: string;
+  alt: string;
+  ratio?: string; // bv "5/4", "4/5"
+}
+const { kicker, titel, tekst, foto, alt, ratio = '5/4' } = Astro.props;
+---
+
+<section class="relative overflow-hidden px-5 pb-16 pt-32 sm:px-8 sm:pt-40">
+  <div class="aurora pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+    <div>
+      <p class="eyebrow text-brand" data-reveal>{kicker}</p>
+      <h1 class="display-lg mt-3 text-balance text-ink" data-reveal style="--reveal-delay: 70ms">{titel}</h1>
+      {tekst && (
+        <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted" data-reveal style="--reveal-delay: 140ms">
+          {tekst}
+        </p>
+      )}
+      <slot />
+    </div>
+    <div class="relative" data-reveal="scale" style="--reveal-delay: 180ms">
+      <div class="absolute -inset-3 rounded-[1.6rem] border border-brand/25" aria-hidden="true"></div>
+      <div class="relative overflow-hidden rounded-[1.3rem] ring-1 ring-brand/30">
+        <img
+          src={foto}
+          alt={alt}
+          class="w-full object-cover"
+          style={`aspect-ratio: ${ratio}`}
+          width="960"
+          height="768"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>
